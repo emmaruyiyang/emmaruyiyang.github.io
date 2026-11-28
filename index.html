@@ -159,6 +159,15 @@
   .item:hover .cap{color:var(--ink)}
   .item .cap small::before{content:"{ "}
   .item .cap small::after{content:" }"}
+  /* 代表作 tag — sits beside the title; title stays the first text node of .cap so JS parsing is untouched */
+  .cap:has(.badge){flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:8px}
+  .cap:has(.badge) small{flex-basis:100%}
+  .badge{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;line-height:1;
+    color:#b3261e;
+  }
+  .badge::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
 
   /* ---------- orbit (beta) mode ---------- */
   .mode{
@@ -327,7 +336,7 @@ gtag('config', 'G-NNLC8ZYKC3');
 
   <a class="item" data-cat="interaction fabrication xr" data-year="2024" href="project/sensebox.html">
     <span class="ph"><img loading="lazy" src="covers/sensebox.jpg" alt="SenseBox"></span>
-    <span class="cap">SenseBox<small>MR Workspace</small></span>
+    <span class="cap">SenseBox<span class="badge">Featured</span><small>MR Workspace</small></span>
   </a>
 
   <a class="item" data-cat="interaction fabrication" data-year="2025" href="project/interactive-pavilion-fir-structure.html">
@@ -342,12 +351,12 @@ gtag('config', 'G-NNLC8ZYKC3');
 
   <a class="item" data-cat="urban research" data-ord-research="1" data-ord-urban="1" data-year="2023" href="project/streetview-color.html">
     <span class="ph"><img loading="lazy" src="covers/streetview-color.jpg" alt="Street View Color"></span>
-    <span class="cap">Street View Color<small>SCI Q1 Publication</small></span>
+    <span class="cap">Street View Color<span class="badge">Featured</span><small>SCI Q1 Publication</small></span>
   </a>
 
   <a class="item" data-cat="urban research" data-ord-research="2" data-ord-urban="2" data-year="2023" href="project/treeplanter.html">
     <span class="ph"><img loading="lazy" src="covers/treeplanter.jpg" alt="TreePlanter"></span>
-    <span class="cap">TreePlanter<small>Generative Urban Greenery</small></span>
+    <span class="cap">TreePlanter<span class="badge">Featured</span><small>Generative Urban Greenery</small></span>
   </a>
 
   <a class="item" data-cat="fabrication creation" data-year="2023" href="project/robotic.html">
@@ -379,12 +388,6 @@ gtag('config', 'G-NNLC8ZYKC3');
     <span class="ph"><img loading="lazy" src="covers/idea-post.jpg" alt="Idea Post"></span>
     <span class="cap">Idea Post<small>Idea Manager · Claude Agent</small></span>
   </a>
-
-  <a class="item" id="archCard" data-cat="fabrication" data-year="2023" href="#arch">
-    <span class="ph"><img loading="lazy" src="arch/plaza-aerial.jpg" alt="Architecture"></span>
-    <span class="cap">Architecture<small>Buildings · Drawings · AI Studies</small></span>
-  </a>
-
 
   <p class="small-label">Studies</p>
 
@@ -428,6 +431,12 @@ gtag('config', 'G-NNLC8ZYKC3');
     <span class="ph"><img loading="lazy" src="covers/membrane.jpg" alt="Membrane Pavilion"></span>
     <span class="cap">Membrane Pavilion<small>Digital FUTURES</small></span>
   </a>
+
+  <a class="item small" id="archCard" data-cat="fabrication" data-year="2023" href="#arch">
+    <span class="ph"><img loading="lazy" src="arch/plaza-aerial.jpg" alt="Architecture"></span>
+    <span class="cap">Architecture<small>Buildings · Drawings · AI Studies</small></span>
+  </a>
+
 
   <a class="item small" data-cat="creation" data-year="2026" href="project/dance-music.html">
     <span class="ph"><img loading="lazy" src="covers/motion-stream.jpg" alt="Motion Stream"></span>
