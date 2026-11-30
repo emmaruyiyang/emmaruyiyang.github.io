@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About &amp; Contact — Ruyi Yang</title>
+<meta name="description" content="About Ruyi Yang — AI engineer and HCI researcher. Harvard GSD, MIT Media Lab; previously Adobe, TikTok, MIT Senseable City Lab. Get in touch.">
+<style>
+  :root{
+    --bg:#fcfcfc;
+    --ink:#111;
+    --ink-2:#8a8a8e;
+    --line:rgba(0,0,0,.09);
+    --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  ::selection{background:#111;color:#fff}
+  body{
+    font-family:var(--font);background:var(--bg);color:var(--ink);
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+
+  .bar{
+    position:fixed;top:0;left:0;right:0;z-index:40;
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:22px clamp(24px,8vw,140px);
+    mix-blend-mode:multiply;
+  }
+  .back{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;color:var(--ink-2);transition:color .3s;
+  }
+  .back:hover{color:var(--ink)}
+  .back svg{width:14px;height:14px;transition:transform .3s}
+  .back:hover svg{transform:translateX(-3px)}
+  .bar .name{font-size:15px;font-weight:700;letter-spacing:-.01em}
+
+  /* ---------- hero ---------- */
+  .hero{padding:18vh clamp(24px,8vw,140px) 6vh}
+  .hero h1{
+    font-size:clamp(38px,6vw,80px);
+    font-weight:650;letter-spacing:-.04em;line-height:1.05;
+  }
+  .hero h1 .w{display:block;overflow:hidden}
+  .hero h1 .w>span{display:inline-block;transform:translateY(108%)}
+  .hero h1 em{font-style:normal;color:var(--ink-2)}
+  .hero .sub{
+    margin-top:18px;font-size:14px;color:var(--ink-2);letter-spacing:.01em;
+    max-width:52ch;opacity:0;transform:translateY(12px);
+  }
+
+  /* ---------- rows ---------- */
+  .rows{padding:0 clamp(24px,8vw,140px) 8vh}
+  .row{
+    display:grid;grid-template-columns:minmax(140px,1fr) 3fr;gap:28px;
+    padding:34px 0;border-top:1px solid var(--line);
+    opacity:0;transform:translateY(22px);
+  }
+  @media(max-width:640px){.row{grid-template-columns:1fr;gap:12px;padding:26px 0}}
+  .row .label{
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);
+    padding-top:6px;
+  }
+
+  .bio{font-size:clamp(16px,1.8vw,19px);line-height:1.6;color:#3a3a3f;max-width:62ch}
+  .bio b{color:var(--ink);font-weight:650}
+  .bio+.bio{margin-top:14px}
+
+  /* affiliation list — role in grey, organisation in ink, year trailing */
+  .aff{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .aff li{
+    font-size:clamp(15px,1.6vw,18px);line-height:1.45;letter-spacing:-.005em;
+    display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;
+  }
+  .aff .r{color:var(--ink-2)}
+  .aff .r::after{content:","}
+  .aff .o{color:var(--ink);font-weight:600}
+  .aff .y{font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .aff .n{font-size:12px;color:var(--ink-2)}
+  .aff a.o{border-bottom:1px solid var(--line);transition:border-color .3s}
+  .aff a.o:hover{border-color:var(--ink)}
+
+  .social{display:flex;flex-direction:column;gap:14px}
+  .social a{
+    display:inline-flex;align-items:baseline;gap:8px;width:fit-content;
+    font-size:clamp(16px,1.8vw,20px);font-weight:650;letter-spacing:-.01em;
+    position:relative;
+  }
+  .social a::after{
+    content:"";position:absolute;left:0;bottom:-3px;height:1.5px;width:100%;
+    background:var(--ink);transform:scaleX(0);transform-origin:100% 50%;
+    transition:transform .45s cubic-bezier(.65,0,.35,1);
+  }
+  .social a:hover::after{transform:scaleX(1);transform-origin:0 50%}
+  .social a .arr{
+    font-size:.6em;font-weight:400;color:var(--ink-2);
+    transition:transform .35s cubic-bezier(.65,0,.35,1),color .35s;
+  }
+  .social a:hover .arr{transform:translate(4px,-4px);color:var(--ink)}
+  .note{margin-top:16px;font-size:13.5px;color:var(--ink-2);max-width:52ch;line-height:1.5}
+  .row{scroll-margin-top:40px}
+  .links{display:flex;flex-wrap:wrap;gap:12px 26px;font-size:14px}
+  .links a{color:var(--ink-2);transition:color .3s}
+  .links a:hover{color:var(--ink)}
+
+  /* ---------- research framework diagram ---------- */
+  .layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);
+    grid-template-areas:"hello side" "rest side";column-gap:clamp(36px,5vw,72px);align-items:start}
+  .col-hello{grid-area:hello}
+  .col-rest{grid-area:rest}
+  .col-side{grid-area:side;position:sticky;top:96px;padding-top:34px}
+  .layout .row{grid-template-columns:1fr;gap:16px}
+
+  .fw{--g:8px;--edge:#b9bcc4;font-size:13px;line-height:1.35}
+  .fw-node{border:1px solid rgba(0,0,0,.16);border-radius:10px;background:none;text-align:center}
+  .fw-top{border:1.5px solid var(--ink);color:var(--ink);padding:14px 14px;
+    font-size:15px;font-weight:650;letter-spacing:-.01em}
+  /* three parallel pillars hang off one rail on the left */
+  .fw-rail{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px 0 16px 22px}
+  .fw-rail::before{content:"";position:absolute;left:9px;top:0;bottom:0;border-left:1px solid var(--edge)}
+  .fw-pillar{position:relative;padding:12px 12px 11px;text-align:left}
+  .fw-pillar::before{content:"";position:absolute;left:-13px;top:50%;width:12px;border-top:1px solid var(--edge)}
+  .fw-pillar b{font-size:14px;font-weight:650;letter-spacing:-.01em}
+  .fw-pillar i{font-style:normal;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-left:8px}
+  .fw-pillar span{display:block;font-size:12.5px;color:#3a3a3f;margin-top:4px}
+  .fw-pillar i+span{margin-top:7px}
+  .fw-app{color:#1b7a46;border-color:rgba(27,122,70,.4);background:rgba(27,122,70,.06);
+    padding:11px 12px;font-size:13.5px;font-weight:650;letter-spacing:-.01em}
+  .fw-row{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g)}
+  .fw-domain{padding:9px 4px;font-size:12px;color:#3a3a3f}
+  .fw-fork{position:relative;height:22px}
+  .fw-fork::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid var(--edge)}
+  .fw-fork::after{content:"";position:absolute;top:50%;bottom:0;
+    left:calc((100% - 2*var(--g))/6);right:calc((100% - 2*var(--g))/6);border:1px solid var(--edge);border-bottom:0}
+
+  @media(max-width:900px){
+    .layout{grid-template-columns:1fr;grid-template-areas:"hello" "side" "rest"}
+    .col-side{position:static;padding:8px 0 34px;max-width:420px}
+  }
+
+  .fin{
+    padding:0 clamp(24px,8vw,140px) 6vh;
+    font-size:11.5px;color:var(--ink-2);
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NNLC8ZYKC3"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-NNLC8ZYKC3');
+</script>
+</head>
+<body>
+
+<div class="bar">
+  <a class="back" href="index.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+    Back to all projects
+  </a>
+  <a class="name" href="index.html">Ruyi Yang</a>
+</div>
+
+<div class="hero">
+  <h1>
+    <span class="w"><span>About<em>.</em></span></span>
+  </h1>
+</div>
+
+<div class="rows layout">
+  <div class="col-hello">
+    <div class="row">
+      <div class="label">Hello</div>
+      <div>
+        <p class="bio">
+          I&rsquo;m Ruyi (Emma) Yang, an <b>AI engineer and HCI researcher</b>.
+          I build <b>adaptive and interactive systems</b>.
+        </p>
+        <p class="bio">
+          I aim that work at human-centered applications, from enterprise tools to creative
+          media to embodied and spatial interfaces.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <aside class="col-side">
+      <div class="fw" role="img" aria-label="Research framework: Adaptive and Interactive Systems, built on three pillars (Perception: video and multimodal, active perception; Adaptation: self-evolving agents, agent evaluation; Interaction: real-time agents, human-AI interaction), applied to Human-Centered AI Applications in Enterprise AI, Creative AI and Embodied AI.">
+        <div class="fw-node fw-top">Adaptive &amp; Interactive Systems</div>
+        <div class="fw-rail">
+          <div class="fw-node fw-pillar"><b>Perception</b><i>Sense &amp; understand</i><span>Video / Multimodal</span><span>Active Perception</span></div>
+          <div class="fw-node fw-pillar"><b>Adaptation</b><i>Reason &amp; evolve</i><span>Self-evolving Agents</span><span>Agent Evaluation</span></div>
+          <div class="fw-node fw-pillar"><b>Interaction</b><i>Act in real time</i><span>Real-time Agents</span><span>Human&ndash;AI</span></div>
+        </div>
+        <div class="fw-node fw-app">Human-Centered AI Applications</div>
+        <div class="fw-fork"></div>
+        <div class="fw-row">
+          <div class="fw-node fw-domain">Enterprise AI</div>
+          <div class="fw-node fw-domain">Creative AI</div>
+          <div class="fw-node fw-domain">Embodied AI</div>
+        </div>
+      </div>
+  </aside>
+
+  <div class="col-rest">
+    <div class="row">
+      <div class="label">Research</div>
+      <ul class="aff">
+        <li><span class="o">Pervasive HCI Group, Tsinghua University</span><span class="y">2025</span></li>
+        <li><span class="o">Human-Centered Design Intelligence Group, Tongji University</span><span class="n">with Chao Yan</span><span class="y">2024–2025</span></li>
+        <li><span class="o">MIT Senseable City Lab</span><span class="y">2024–2025</span></li>
+        <li><span class="o">City Science Group, MIT Media Lab</span><span class="y">2023–2024</span></li>
+        <li><span class="o">Sustainable Design and Intelligent Inference (SDII) Lab, Tongji University</span><span class="n">with Jiawei Yao</span><span class="y">2023–2024</span></li>
+        <li><span class="o">Tongji University</span><span class="n">with Yang Xiao</span><span class="y">2023–2024</span></li>
+      </ul>
+    </div>
+
+    <div class="row">
+      <div class="label">Industry</div>
+      <ul class="aff">
+        <li><span class="r">AI/ML Intern</span><span class="o">Adobe</span></li>
+        <li><span class="r">Data Science Intern</span><span class="o">TikTok</span></li>
+        <li><span class="r">Business Analytics Intern</span><span class="o">Alibaba</span></li>
+        <li><span class="r">Consulting Intern</span><span class="o">BCG</span></li>
+      </ul>
+    </div>
+
+    <div class="row" id="contact">
+      <div class="label">Contact</div>
+      <div>
+        <div class="social">
+          <a href="mailto:emmaruyi@mit.edu">emmaruyi@mit.edu<span class="arr">↗</span></a>
+          <a href="https://www.linkedin.com/in/emma-ruyi-yang/" target="_blank" rel="noopener">LinkedIn<span class="arr">↗</span></a>
+          <a href="https://scholar.google.com/citations?user=RLTE7XgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar<span class="arr">↗</span></a>
+          <a href="https://github.com/emmaruyiyang" target="_blank" rel="noopener">GitHub<span class="arr">↗</span></a>
+        </div>
+        <p class="note">Open to collaborations, research, and building things that didn&rsquo;t exist before.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="label">More</div>
+      <div class="links">
+        <a href="index.html#publications">Research &amp; publications</a>
+        <a href="skills.html">Skills</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<p class="fin">© 2026 Ruyi Yang</p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+gsap.timeline()
+  .to(".hero h1 .w > span",{y:0,duration:1.1,ease:"power4.out",delay:.15})
+  .to(".row",{opacity:1,y:0,duration:.85,ease:"power3.out",stagger:.12},"-=.5");
+
+/* analytics: contact clicks */
+document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{
+  a.addEventListener("click", ()=>{
+    if(typeof gtag === "function") gtag("event", "contact_click", {method:"email"});
+  });
+});
+</script>
+</body>
+</html>

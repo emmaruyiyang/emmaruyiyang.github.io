@@ -69,6 +69,44 @@
     .intro h1 .w>span,.intro .sub{animation:none;transform:none;opacity:1}
   }
 
+  /* ---------- research / publications ---------- */
+  .pubs{padding:0 clamp(24px,8vw,140px) 7vh;opacity:0;animation:fadeUp .8s cubic-bezier(.22,1,.36,1) .6s forwards}
+  @media(prefers-reduced-motion:reduce){.pubs{animation:none;opacity:1}}
+  body.beta .pubs{display:none}
+  .pubs-head{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);
+    padding-bottom:10px;border-bottom:1px solid var(--line);
+  }
+  .pubs-head a{letter-spacing:.04em;text-transform:none;font-size:12.5px}
+  .pubs-head a:hover{color:var(--ink)}
+  .pub-list{list-style:none}
+  .pub{
+    display:grid;grid-template-columns:3.2em 19.5em 1fr auto;gap:0 18px;align-items:baseline;
+    padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.45;
+  }
+  .pub-y{color:var(--ink-2);font-variant-numeric:tabular-nums;font-size:12.5px}
+  .pub-c{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+  .pub-t{font-weight:600;letter-spacing:-.01em}
+  .pub-t a{border-bottom:1px solid transparent;transition:border-color .3s}
+  .pub-t a:hover{border-color:var(--ink)}
+  .pub-t .pl{font-weight:400;font-size:12px;color:var(--ink-2);margin-left:8px;white-space:nowrap}
+  .pub-t .pl:hover{color:var(--ink)}
+  .pub-t .pp{color:var(--ink);border-bottom:1px solid var(--line)}
+  .pub-t .pp:hover{border-color:var(--ink)}
+  .pub-r{color:var(--ink-2);font-size:12px;white-space:nowrap;text-align:right}
+  .pub-r .au{display:inline-block;font-weight:600;font-size:11px;letter-spacing:.02em;line-height:1;
+    color:#1b7a46;border:1px solid rgba(27,122,70,.4);background:rgba(27,122,70,.06);border-radius:4px;padding:4px 7px 3px}
+  .pub-r .au.mute{color:var(--ink-2);border-color:rgba(0,0,0,.16);background:none;font-weight:500}
+  .pub-r .au.on{color:#b3261e;border:0;background:none;padding:0;font-size:12px;font-weight:500}
+  .pub-r .au.on::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
+  @media(max-width:760px){
+    .pub{grid-template-columns:3.2em 1fr;gap:2px 14px;padding:12px 0}
+    .pub-c{grid-column:2}
+    .pub-t{grid-column:2}
+    .pub-r{grid-column:2;text-align:left}
+    .pub-t .pl{white-space:normal}
+  }
   /* ---------- filters ---------- */
   .filters{
     position:sticky;top:0;z-index:30;
@@ -289,8 +327,8 @@ gtag('config', 'G-NNLC8ZYKC3');
   <a class="name" href="#">Ruyi Yang</a>
   <div class="links">
     <button class="mode" id="modeBtn">Orbit&nbsp;· beta</button>
+    <a href="about.html">About</a>
     <a href="skills.html">Skills</a>
-    <a href="contact.html">Contact</a>
     <a href="https://www.linkedin.com/in/emma-ruyi-yang/" target="_blank" rel="noopener">LinkedIn</a>
     <a href="https://scholar.google.com/citations?user=RLTE7XgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a>
   </div>
@@ -302,8 +340,58 @@ gtag('config', 'G-NNLC8ZYKC3');
     <span class="w"><span><em>Agents,&nbsp;generative&nbsp;media,</em>&nbsp;</span></span>
     <span class="w"><span><em>real-time&nbsp;interaction.</em></span></span>
   </h1>
-  <p class="sub">Harvard Computational Design · prev. Adobe, TikTok, Alibaba, BCG</p>
+  <p class="sub">Harvard Computational Design · MIT Media Lab · prev. Adobe, TikTok, Alibaba, BCG</p>
 </div>
+
+<section class="pubs" id="publications" aria-label="Research">
+  <div class="pubs-head">
+    <span>Research</span>
+  </div>
+  <ol class="pub-list">
+    <li class="pub">
+      <span class="pub-y">2026</span>
+      <span class="pub-c">AI Agents</span>
+      <span class="pub-t">Real-Time Computer-Use Agent Benchmark &amp; Fast / Slow Dual-System Agents</span>
+      <span class="pub-r"><b class="au on">Ongoing</b> · MIT Media Lab</span>
+    </li>
+    <li class="pub">
+      <span class="pub-y">2026</span>
+      <span class="pub-c">AI Agents</span>
+      <span class="pub-t"><a href="https://arxiv.org/abs/2606.05405" target="_blank" rel="noopener">Agents' Last Exam</a><a class="pl pp" href="https://arxiv.org/abs/2606.05405" target="_blank" rel="noopener">Paper ↗</a><a class="pl" href="https://agents-last-exam.org" target="_blank" rel="noopener">Leaderboard ↗</a></span>
+      <span class="pub-r"><b class="au mute">Contributor</b></span>
+    </li>
+    <li class="pub">
+      <span class="pub-y">2026</span>
+      <span class="pub-c">Prompt Optimization / Self-Evolving</span>
+      <span class="pub-t"><a href="https://arxiv.org/abs/2610.34027" target="_blank" rel="noopener">When Does GEPA Merge Help? A Mechanism-Level Diagnostic</a><a class="pl pp" href="https://arxiv.org/abs/2610.34027" target="_blank" rel="noopener">Paper ↗</a></span>
+      <span class="pub-r"><b class="au">Second author</b></span>
+    </li>
+    <li class="pub">
+      <span class="pub-y">2026</span>
+      <span class="pub-c">Self-Evolving Agents</span>
+      <span class="pub-t"><a href="https://github.com/Human-Agent-Society/reef" target="_blank" rel="noopener">Reef: Infrastructure for Continually Self-Improving Agents</a><a class="pl pp" href="https://github.com/Human-Agent-Society/reef" target="_blank" rel="noopener">GitHub ↗</a></span>
+      <span class="pub-r"><b class="au mute">Contributor</b></span>
+    </li>
+    <li class="pub">
+      <span class="pub-y">2026</span>
+      <span class="pub-c">HCI / Mixed Reality</span>
+      <span class="pub-t"><a href="https://www.researchgate.net/publication/411197007_A_multilevel_computing_framework_for_behavior_recognition_and_interaction_in_mixed_reality_workspaces" target="_blank" rel="noopener">A multilevel computing framework for behavior recognition and interaction in mixed reality workspaces</a><a class="pl pp" href="https://www.researchgate.net/publication/411197007_A_multilevel_computing_framework_for_behavior_recognition_and_interaction_in_mixed_reality_workspaces" target="_blank" rel="noopener">Paper ↗</a><a class="pl" href="project/sensebox.html">Project ↗</a></span>
+      <span class="pub-r"><b class="au">Co-first author</b></span>
+    </li>
+    <li class="pub">
+      <span class="pub-y">2024</span>
+      <span class="pub-c">Urban Science</span>
+      <span class="pub-t"><a href="https://www.sciencedirect.com/science/article/pii/S2095263524000402" target="_blank" rel="noopener">A novel approach for assessing color harmony of historical buildings via street view image</a><a class="pl pp" href="https://www.sciencedirect.com/science/article/pii/S2095263524000402" target="_blank" rel="noopener">Paper ↗</a><a class="pl" href="project/streetview-color.html">Project ↗</a></span>
+      <span class="pub-r"><b class="au">First author</b></span>
+    </li>
+    <li class="pub">
+      <span class="pub-y">2023</span>
+      <span class="pub-c">Urban Science</span>
+      <span class="pub-t"><a href="https://doi.org/10.52842/conf.ecaade.2023.2.307" target="_blank" rel="noopener">Predicting the environmental effects of urban morphology and greenery using deep generative models</a><a class="pl pp" href="https://doi.org/10.52842/conf.ecaade.2023.2.307" target="_blank" rel="noopener">Paper ↗</a><a class="pl" href="project/treeplanter.html">Project ↗</a></span>
+      <span class="pub-r"><b class="au mute">Co-author</b></span>
+    </li>
+  </ol>
+</section>
 
 <div class="filters" id="filters">
   <button class="f on" data-f="all">All</button>
@@ -450,9 +538,11 @@ gtag('config', 'G-NNLC8ZYKC3');
   <p class="hint-line">Drag or scroll to orbit</p>
 </div>
 
+
 <div class="foot">
   <div class="row">
-    <a href="contact.html">Contact</a>
+    <a href="about.html">About</a>
+    <a href="about.html#contact">Contact</a>
     <a href="skills.html">Skills</a>
     <a href="https://github.com/emmaruyiyang" target="_blank">GitHub</a>
     <a href="https://www.linkedin.com/in/emma-ruyi-yang/" target="_blank">LinkedIn</a>
