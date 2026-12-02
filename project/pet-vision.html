@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pet&#x27;s City Vision — Ruyi Yang</title>
-<meta name="description" content="Interactive VR exploring urban environments through human vs. animal vision">
+<meta name="description" content="What a walk looks like from 0.45 m instead of 1.6 m: paired human- and dog-height 360° capture, and an eye-tracking pilot on viewpoint height and dichromatic colour.">
 <style>
   :root{
     --bg:#fcfcfc;
@@ -81,6 +81,7 @@
   .btn.primary:hover{opacity:.8}
   .btn.secondary{color:var(--ink)}
   .btn.secondary:hover{background:var(--ink);color:#fff}
+  .btn.lg{font-size:16px;font-weight:500;padding:16px 34px}
 
   .foot{
     padding:10vh clamp(24px,8vw,140px) 8vh;border-top:1px solid var(--line);
@@ -100,7 +101,7 @@
   .srow.cols-4{grid-template-columns:repeat(4,1fr)}
   @media(max-width:700px){.srow.cols-2,.srow.cols-3,.srow.cols-4{grid-template-columns:1fr}}
   .study h2{font-size:clamp(19px,2.2vw,26px);font-weight:650;letter-spacing:-.02em;margin:10px 0 12px}
-  .study p{font-size:15px;line-height:1.7;color:#3a3a3f;margin:0 auto 12px;max-width:72ch}
+  .study p{font-size:15px;line-height:1.7;color:#3a3a3f;margin:0 0 12px;max-width:72ch}
   .study p a{border-bottom:1px solid var(--line)}
   .study p a:hover{border-color:var(--ink)}
   .study img{width:100%;height:auto;border-radius:6px;display:block;margin:0 0 14px}
@@ -110,6 +111,15 @@
   .study .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .study .doc{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:100px;padding:9px 18px;margin:8px 0 20px}
   .study .doc:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .study video{width:100%;height:auto;aspect-ratio:1/1;border-radius:6px;display:block;background:#000;margin:0 0 14px}
+  .study .srow.top{align-items:start}
+  .study .cap{font-size:12.5px;line-height:1.6;color:var(--ink-2);margin:0 0 12px}
+  .study .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;margin:6px 0 18px}
+  .study .nums b{display:block;font-size:clamp(24px,3vw,32px);font-weight:650;letter-spacing:-.02em;line-height:1.1;margin-bottom:6px}
+  .study .nums span{font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+  .study ul{margin:0 0 12px 18px;font-size:15px;line-height:1.7;color:#3a3a3f;max-width:72ch}
+  .study li{margin-bottom:6px}
+  .study .part{border-top:1px solid var(--line);padding-top:52px;margin-top:10px}
   /* long-form content reads left-aligned; hero stays centered */
   .meta{text-align:left}
   .study{text-align:left}
@@ -134,31 +144,147 @@ gtag('config', 'G-NNLC8ZYKC3');
 </div>
 
 <div class="wrap">
-  <p class="eyebrow">Interaction · 2026</p>
+  <p class="eyebrow">Interaction · Research · 2026</p>
   <h1>Pet&#x27;s City Vision</h1>
-  <p class="lede">Interactive VR exploring urban environments through human vs. animal vision</p>
+  <p class="lede">What a walk looks like from 0.45 m instead of 1.6 m. Two 360° cameras recorded the same walk at human and dog eye height, and an eye-tracking pilot measured where a viewer looks in each.</p>
 
 
   <div class="meta">
-    <div><div class="k">Role</div><div class="v">Individual Contributor</div></div>
-    <div><div class="k">Affiliation / Context</div><div class="v">Individual project</div></div>
+    <div><div class="k">Team</div><div class="v">Ruyi Yang &amp; Rain Ma</div></div>
+    <div><div class="k">Affiliation / Context</div><div class="v">Harvard GSD · SCI 6384 Towards a New Science of Design</div></div>
     <div><div class="k">Year</div><div class="v">2026</div></div>
     <div><div class="k">Scale</div><div class="v">Medium</div></div>
-    <div style="grid-column:1/-1"><div class="k">Tech Stack</div><div class="v">Unity · C# · VR</div></div>
+    <div style="grid-column:1/-1"><div class="k">Tech Stack</div><div class="v">Insta360 X4 Air (paired 360° capture) · Pupil Neon eye tracker · SegFormer-B4 (ADE20K) segmentation · Homography gaze mapping · Dichromat simulation · Python · earlier VR prototype in Unity / C#</div></div>
   </div>
 
   <div class="tags">
     <span class="tag">Interaction</span>
     <span class="tag">Urban</span>
+    <span class="tag">Eye Tracking</span>
     <span class="tag">CV</span>
     <span class="tag">VR</span>
   </div>
 
   <div class="links">
-    <!-- case-study link (hidden, keep in sync with source page): <a class="btn primary" href="https://www.ruyiyang.com/home/pet-vision" target="_blank" rel="noopener">View full case study ↗</a> -->
-  </div>
+    <a class="btn primary lg" href="https://www.ruyiyang.com/pet-vision/" target="_blank" rel="noopener">Open the interactive visualisations ↗</a>  </div>
+
 <div class="study">
-  <p class="st-label">Case Study</p>
+  <p class="st-label">Field Study · Fall 2026</p>
+
+  <div class="srow cols-1">
+    <div class="scol">
+      <h2>The same walk, at two eye heights</h2>
+      <p>Streets, lobbies and signage are designed from a standing adult's eye height. A dog's eyes sit around 0.45 m from the ground, and dogs are dichromats, so the red–green contrast designers rely on is largely unavailable to them. We asked whether lowering the viewpoint from 1.6 m to 0.45 m changes what a viewer looks at in a scene, and whether simulating a dog's colour vision changes it further.</p>
+    </div>
+  </div>
+
+  <div class="srow cols-2 top">
+    <div class="scol">
+      <video class="auto" controls muted loop playsinline preload="none" poster="../media/pet-vision/dog-360-2-circle-poster.jpg" src="../media/pet-vision/dog-360-2-circle-web.mp4"></video>
+      <p class="cap">Outdoors. The full sphere from the camera on the dog's harness, before reprojection.</p>
+    </div>
+    <div class="scol">
+      <video class="auto" controls muted loop playsinline preload="none" poster="../media/pet-vision/dog-360-3-circle-poster.jpg" src="../media/pet-vision/dog-360-3-circle-web.mp4"></video>
+      <p class="cap">Indoors, same rig. This is the setting where height turned out to matter most.</p>
+    </div>
+  </div>
+
+  <div class="srow cols-1">
+    <div class="scol">
+      <h2>Capture</h2>
+      <p>Two Insta360 X4 Air cameras ran at the same time over a 35-minute walk through Arsenal Yards, Watertown: one at an adult's eye height and one on the dog's harness. A pair of frames is therefore the same instant and the same place. This pilot used the wearable rig (b); a dual-height pole (a) is the plan for the next round, because it removes the dog's motion from the comparison.</p>
+      <img loading="lazy" src="../media/pet-vision/00_capture_rigs.png" alt="Two capture rigs: a dual-height pole with 360° cameras at 1.6 m and 0.45 m, and a wearable setup with one camera on the handler's head and one on the dog's harness">
+    </div>
+  </div>
+
+  <div class="srow cols-1">
+    <div class="scol">
+      <h2>Eye-tracking pilot</h2>
+      <p>Seven scenes were cut from the footage as stills. Each appears at human height, at dog height, and at dog height through a dichromat transform. One participant wearing Pupil Neon glasses viewed nineteen trials freely on a screen. Gaze was mapped back onto each image and assigned to semantic classes (ground, structure, vegetation, sky and so on) by segmentation.</p>
+    </div>
+  </div>
+
+  <div class="srow cols-1">
+    <div class="scol">
+      <h2>1 · From dog height, gaze falls to the ground</h2>
+      <div class="nums">
+        <div><b>+31.7 pts</b><span>more gaze on the ground at 0.45 m, after subtracting how much of the image the ground covers</span></div>
+        <div><b>−26.9 pts</b><span>less gaze on built structure (walls, buildings, railings)</span></div>
+        <div><b>50% → 26%</b><span>raw share of gaze on structure, human height → dog height; ground rises from 9% to 34%</span></div>
+      </div>
+      <p>At 1.6 m the scanpath runs along facades and into the depth of the street. At 0.45 m it stays low and sweeps the pavement.</p>
+    </div>
+  </div>
+
+  <div class="srow cols-2 top">
+    <div class="scol">
+      <a href="../media/pet-vision/12_gaze_heatmaps.jpg" target="_blank" rel="noopener" title="Open full size"><img loading="lazy" src="../media/pet-vision/12_gaze_heatmaps.jpg" alt="Gaze heat maps for all nineteen trials: one row per scene, columns for human 1.6 m, dog 0.45 m and dog dichromat"></a>
+      <p class="cap">Heat maps, all nineteen trials. One row per scene, one column per condition. Two scenes have no human-height cell because those stimuli were lost in the session.</p>
+    </div>
+    <div class="scol">
+      <a href="../media/pet-vision/13_scanpaths.jpg" target="_blank" rel="noopener" title="Open full size"><img loading="lazy" src="../media/pet-vision/13_scanpaths.jpg" alt="Scanpaths for the same nineteen trials, green marking the first gaze sample and red the last"></a>
+      <p class="cap">The same trials as scanpaths. Green is the first sample, red the last.</p>
+    </div>
+  </div>
+
+  <div class="srow cols-1">
+    <div class="scol">
+      <h2>2 · The dichromat transform did not move gaze</h2>
+      <p>We expected colour to shift attention. It did not: across scenes the dichromat column tracks the dog column, not the human one. The transform changes what can be told apart, not what draws the eye.</p>
+    </div>
+  </div>
+
+  <div class="srow cols-2">
+    <div class="scol">
+      <h2>3 · Indoors, the low viewpoint loses its view</h2>
+      <div class="nums">
+        <div><b>3.8%</b><span>median sky share indoors at dog height</span></div>
+        <div><b>16.5%</b><span>the same measure at human height</span></div>
+      </div>
+      <p>Measured over the walk footage itself, the two heights agree to within a point outdoors. Indoors the lower camera sits below the window-sill line and sees furniture where the higher one still sees out.</p>
+      <p>The recording has only one indoor stretch, so this is the clearest result in the set and also the most fragile.</p>
+    </div>
+    <div class="scol">
+      <img loading="lazy" src="../media/pet-vision/17_two_by_two.png" alt="Violin plot of sky share by viewpoint and setting: human outdoor, human indoor, dog outdoor, dog indoor">
+    </div>
+  </div>
+
+  <div class="srow cols-1">
+    <div class="scol">
+      <a href="../media/pet-vision/24_openness_diagram.png" target="_blank" rel="noopener" title="Open full size"><img loading="lazy" src="../media/pet-vision/24_openness_diagram.png" alt="Section and plan diagram of the two openness measures for a camera at 1.6 m and at 0.45 m"></a>
+      <p class="cap">What the two measures count. Sky share counts the sky band alone; openness adds any ground further than ten camera heights, which is 16.0 m for the human camera and 4.5 m for the dog's.</p>
+    </div>
+  </div>
+
+  <div class="srow cols-1">
+    <div class="scol">
+      <h2>4 · Red on green collapses</h2>
+      <p>Separately from gaze, we measured how far apart a target and its background remain (CIE Lab distance) before and after the dichromat transform. A red fire hydrant on grass loses 86% of its separation, a brown timber bollard on grass 73%, a red stop sign on asphalt 33%. Yellow tactile paving (+5%), a blue parking sign (+8%) and black on white survive intact.</p>
+      <a href="../media/pet-vision/20_colour_samples.jpg" target="_blank" rel="noopener" title="Open full size"><img loading="lazy" src="../media/pet-vision/20_colour_samples.jpg" alt="Eight target and background colour pairs shown normally and under the dichromat transform, with two photographed scenes from the experiment below"></a>
+      <p class="cap">The same pairs as pictures. Deuteranopia stands in for the dog here: it answers "can these two be told apart", not "what does a dog see".</p>
+    </div>
+  </div>
+
+  <div class="srow cols-1">
+    <div class="scol">
+      <h2>Read it with these in mind</h2>
+      <ul>
+        <li><b>n = 1.</b> One participant, one dog, one walk. This is a pipeline running end to end and a first look at whether the manipulation does anything, not a result about people or about dogs.</li>
+        <li>A person looking at a photograph taken at a dog's eye height is not a dog looking at a street. The study measures what the built environment offers at that height, read by a human.</li>
+        <li>Gaze is placed to tens of pixels, not single ones, and vertical positions are compressed by about 20%.</li>
+      </ul>
+      <p>Next round: both cameras on one pole, more participants, and one controlled interior where a single spatial element changes between conditions.</p>
+      <a class="doc" href="https://www.ruyiyang.com/pet-vision/" target="_blank" rel="noopener">Play back every trial and five minutes of the walk ↗</a>
+    </div>
+  </div>
+
+  <div class="part">
+  <p class="st-label">Earlier concept · VR prototype</p>
+  <div class="srow cols-1">
+    <div class="scol">
+      <p>The project began as an interactive VR experiment for experiencing urban environments through human and animal vision.</p>
+    </div>
+  </div>
   <div class="srow cols-1">
     <div class="scol">
       <img loading="lazy" src="../media/pet-vision/img-01.jpg" alt="">
@@ -188,10 +314,6 @@ gtag('config', 'G-NNLC8ZYKC3');
       <p>Dog&#x27;s Vision</p>
     </div>
   </div>
-  <div class="srow cols-1">
-    <div class="scol">
-      <p>Working in Progress ...</p>
-    </div>
   </div>
 </div>
 </div>
@@ -202,6 +324,20 @@ gtag('config', 'G-NNLC8ZYKC3');
     Back to all projects
   </a>
 </div>
+
+<script>
+/* study videos: play muted while on screen, pause when scrolled away */
+(function(){
+  var vids=document.querySelectorAll("video.auto");
+  if(!("IntersectionObserver" in window)){vids.forEach(function(v){v.play().catch(function(){})});return}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){e.target.play().catch(function(){})}else{e.target.pause()}
+    });
+  },{threshold:0.25});
+  vids.forEach(function(v){io.observe(v)});
+})();
+</script>
 
 </body>
 </html>
