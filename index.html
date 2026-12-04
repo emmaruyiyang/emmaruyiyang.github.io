@@ -297,7 +297,7 @@
   /* ---------- footer ---------- */
   .foot{
     padding:16vh clamp(24px,8vw,140px) 10vh;
-    border-top:1px solid var(--line);margin-top:8vh;
+    border-top:1px solid var(--line);margin-top:28px;
     display:flex;flex-direction:column;gap:18px;
   }
   .foot .mail{
@@ -313,6 +313,18 @@
   .foot .row{display:flex;gap:24px;font-size:13px;color:var(--ink-2)}
   .foot .row a:hover{color:var(--ink)}
   .foot .fin{font-size:11.5px;color:var(--ink-2);margin-top:26px}
+  .vote{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink-2);justify-content:center;margin-top:8vh;padding:0 24px}
+  .vote .q{margin-right:6px;transition:opacity .3s}
+  .vote button{
+    width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:none;
+    color:var(--ink-2);cursor:pointer;display:grid;place-items:center;font:inherit;
+    transition:color .25s,border-color .25s,background .25s,transform .25s cubic-bezier(.34,1.56,.64,1);
+  }
+  .vote button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .vote button:hover{color:var(--ink);border-color:var(--ink)}
+  .vote button:active{transform:scale(.9)}
+  .vote button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .vote button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NNLC8ZYKC3"></script>
@@ -441,6 +453,11 @@ gtag('config', 'G-NNLC8ZYKC3');
     <span class="cap">Whispering Fir<small>Interactive Pavilion</small></span>
   </a>
 
+  <a class="item" data-cat="interaction urban xr research" data-year="2026" href="project/pet-vision.html">
+    <span class="ph"><img loading="lazy" src="covers/petvision.jpg" alt="Pet Vision"></span>
+    <span class="cap">Pet's City Vision<small>Eye Tracking · Dog-height View</small></span>
+  </a>
+
   <a class="item" data-cat="agent" data-year="2024" href="project/archinspire.html">
     <span class="ph has-video"><img loading="lazy" src="covers/archinspire.jpg" alt="ArchInspire"><video preload="none" data-src="covers/archinspire.mp4" muted loop playsinline></video></span>
     <span class="cap">ArchInspire<small>Design-by-Analogy Copilot</small></span>
@@ -513,19 +530,9 @@ gtag('config', 'G-NNLC8ZYKC3');
     <span class="cap">Nienie<small>Webcam Squishy · Hand Tracking</small></span>
   </a>
 
-  <a class="item small" data-cat="interaction urban xr research" data-year="2026" href="project/pet-vision.html">
-    <span class="ph"><img loading="lazy" src="covers/petvision.jpg" alt="Pet Vision"></span>
-    <span class="cap">Pet's City Vision<small>Eye Tracking · Dog-height View</small></span>
-  </a>
-
   <a class="item small" data-cat="fabrication xr" data-year="2024" href="project/chair.html">
     <span class="ph"><img loading="lazy" src="covers/ychair.jpg" alt="Y Chair"></span>
     <span class="cap">Y Chair<small>AI-driven Tectonics</small></span>
-  </a>
-
-  <a class="item small" data-cat="urban" data-year="2023" href="project/beijing-hutong.html">
-    <span class="ph"><img loading="lazy" src="covers/beijing-hutong.jpg" alt="Beijing Hutong"></span>
-    <span class="cap">Beijing Hutong<small>NLP × Urban Memory</small></span>
   </a>
 
   <a class="item small" data-cat="fabrication" data-year="2023" href="project/membrane.html">
@@ -539,10 +546,12 @@ gtag('config', 'G-NNLC8ZYKC3');
   </a>
 
 
+  <!-- Motion Stream: temporarily hidden
   <a class="item small" data-cat="creation" data-year="2026" href="project/dance-music.html">
     <span class="ph"><img loading="lazy" src="covers/motion-stream.jpg" alt="Motion Stream"></span>
     <span class="cap">Motion Stream<small>Dance → Music · WIP</small></span>
   </a>
+  -->
 
 </div>
 
@@ -551,6 +560,12 @@ gtag('config', 'G-NNLC8ZYKC3');
   <p class="hint-line">Drag or scroll to orbit</p>
 </div>
 
+
+<div class="vote" id="vote">
+  <span class="q" id="voteQ">Enjoyed this site?</span>
+  <button type="button" data-v="up" aria-label="Thumbs up" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3zm0 0 4-7a2.5 2.5 0 0 1 2.5 2.5V9h5.2a2 2 0 0 1 2 2.4l-1.4 8a2 2 0 0 1-2 1.6H7"/></svg></button>
+  <button type="button" data-v="down" aria-label="Thumbs down" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-3zm0 0-4 7a2.5 2.5 0 0 1-2.5-2.5V15H5.3a2 2 0 0 1-2-2.4l1.4-8a2 2 0 0 1 2-1.6H17"/></svg></button>
+</div>
 
 <div class="foot">
   <div class="row">
@@ -907,6 +922,23 @@ window.addEventListener("hashchange", ()=>{
   const btn = document.querySelector(`.f[data-f="${CSS.escape(location.hash.slice(1) || "all")}"]`);
   if(btn && !btn.classList.contains("on")) btn.click();
 });
+/* thumbs up / down: remembered per browser, reported to GA */
+(()=>{
+  const box = document.getElementById("vote"); if(!box) return;
+  const q = document.getElementById("voteQ"), btns = box.querySelectorAll("button");
+  const paint = v=>{
+    btns.forEach(b=>{ const on = b.dataset.v===v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    q.textContent = v==="up" ? "Thanks — glad you liked it." : v==="down" ? "Thanks — I'll keep improving." : "Enjoyed this site?";
+  };
+  let cur = null; try{ cur = localStorage.getItem("siteVote"); }catch(e){}
+  paint(cur);
+  btns.forEach(b=>b.addEventListener("click", ()=>{
+    cur = cur===b.dataset.v ? null : b.dataset.v;
+    try{ cur ? localStorage.setItem("siteVote", cur) : localStorage.removeItem("siteVote"); }catch(e){}
+    paint(cur);
+    if(cur && typeof gtag === "function") gtag("event", "site_vote", {vote:cur, page:location.pathname});
+  }));
+})();
 document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{
   a.addEventListener("click", ()=>{
     if(typeof gtag === "function") gtag("event", "contact_click", {method:"email"});
