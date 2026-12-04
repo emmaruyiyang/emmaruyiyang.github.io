@@ -229,7 +229,7 @@ gtag('config', 'G-NNLC8ZYKC3');
     cur = cur===b.dataset.v ? null : b.dataset.v;
     try{ cur ? localStorage.setItem(key, cur) : localStorage.removeItem(key); }catch(e){}
     paint(cur);
-    if(cur && typeof gtag === "function") gtag("event", "site_vote", {vote:cur, page:location.pathname});
+    if(cur && typeof gtag === "function") gtag("event", cur==="up" ? "thumbs_up" : "thumbs_down", {page_path:location.pathname});
   }));
 })();
 </script>
