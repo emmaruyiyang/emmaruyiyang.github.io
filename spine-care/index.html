@@ -437,19 +437,17 @@
 <header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow label"><span class="dot"></span> Hands-free training · Curve tracking · Mac · iPhone in TestFlight</div>
       <h1>
         <span class="line"><span>Your scoliosis</span></span>
         <span class="line"><span>routine, on</span></span>
         <span class="line"><span class="outline">autoplay.</span></span>
       </h1>
-      <p class="lede">You're on the mat. Your phone is a metre away. Spine Care plays today's exercise videos back to back, loops each one for its set rounds, rests between them, and marks the day on your calendar. You never have to touch the screen. Between sessions, it helps you watch the curve: back photos, X-ray angles and bend tests, all on one timeline.</p>
+      <p class="lede">Your exercise videos play themselves and log the day. Then track your curve over time.</p>
       <div class="cta-row">
         <!-- 公开版还没做：现在的版本里打包了别人的视频，不能公开发。发布后把 href 换成 DMG 下载地址，去掉 .soon。 -->
         <a class="btn primary" href="#install" aria-disabled="true">Download for Mac <span class="soon">Soon</span></a>
         <a class="btn ghost" href="#how">See how it works ↓</a>
       </div>
-      <p class="meta">macOS 14+ · iOS 17+ in TestFlight · Free · Your data stays on your devices</p>
     </div>
     <div class="hero-art" aria-hidden="true">
       <div class="straight-meter"><span class="label">Alignment</span><b id="meter">0%</b></div>
@@ -479,29 +477,25 @@
       <div class="steps">
         <article class="step" data-screen="today">
           <div class="k">STEP 01</div>
-          <h3>Today's combo is already planned.</h3>
-          <p>Open the app and today's routine is waiting: the Scoliosis Combo, four videos, about eleven minutes. One tap on Start.</p>
+          <h3>Today's combo is ready.</h3>
           <div class="pills"><span class="pill">4 videos</span><span class="pill">~11 min</span><span class="pill">One tap</span></div>
           <div class="inline-phone"></div>
         </article>
         <article class="step" data-screen="play">
           <div class="k">STEP 02</div>
           <h3>Each video loops for its rounds.</h3>
-          <p>Full-screen and vertical, like scrolling Reels, but it scrolls itself. Story bars at the top show where you are; "Round 1 / 2" tells you how many loops are left.</p>
-          <div class="pills"><span class="pill">Tap = pause</span><span class="pill">Swipe = skip</span><span class="pill">Sound on, even on silent</span></div>
+          <div class="pills"><span class="pill">Tap = pause</span><span class="pill">Swipe = skip</span></div>
           <div class="inline-phone"></div>
         </article>
         <article class="step" data-screen="rest">
           <div class="k">STEP 03</div>
           <h3>Five seconds to breathe.</h3>
-          <p>Between videos a big countdown takes over the screen and shows what's up next, so you can get into position before it starts.</p>
-          <div class="pills"><span class="pill">Countdown</span><span class="pill">Up next</span><span class="pill">Start now</span></div>
+          <div class="pills"><span class="pill">Countdown</span><span class="pill">Up next</span></div>
           <div class="inline-phone"></div>
         </article>
         <article class="step" data-screen="done">
           <div class="k">STEP 04</div>
           <h3>Done. It's on the calendar.</h3>
-          <p>When the last round ends, the day is logged on its own: what you finished, what you skipped, how long it took. No typing, no forms.</p>
           <div class="pills"><span class="pill">Auto-logged</span><span class="pill">Streaks</span></div>
           <div class="inline-phone"></div>
         </article>
@@ -598,7 +592,7 @@
       <div class="track"><span class="no">04</span><span class="name">Lateral Lunge Thread-Through<small>Hips · standing</small></span><span class="per">0:20 / round</span><span class="rounds">×6</span><span class="time">1:59</span></div>
     </div>
     <div class="total rv"><span class="label">Total, with rests</span><b>≈ 11:12</b></div>
-    <p class="combo-note rv">The default plan only uses moves you can do at home. One-sided moves stay your therapist's call: which side, and how much. Spine Care plays the videos you chose. It doesn't prescribe new ones.</p>
+    <p class="combo-note rv">Home-friendly moves only. Sides and doses stay your therapist's call.</p>
   </div>
 </section>
 
@@ -613,7 +607,7 @@
     <div class="bento">
       <div class="tile m-photo rv" id="mPhoto">
         <h3>Back photos that take themselves.</h3>
-        <p>Open the camera and step back. A short voice tells you where to stand. Once you're in frame it counts 3-2-1 and shoots. Then it marks your shoulders, hips and spine line.</p>
+        <p>A voice guides you into frame, then counts 3-2-1.</p>
         <div class="vis m-vis">
           <div class="say" id="say">Move closer</div>
           <svg viewBox="0 0 320 210" aria-hidden="true">
@@ -638,7 +632,7 @@
 
       <div class="tile m-xray rv" id="mXray">
         <h3>Upload an X-ray. Get the angle.</h3>
-        <p>It finds the two most tilted vertebrae and draws their lines on the image. Drag a line if it's off, or type the number from your report instead.</p>
+        <p>Lines drawn for you. Drag to adjust.</p>
         <div class="vis m-vis">
           <svg viewBox="0 0 320 200" aria-hidden="true">
             <g fill="#2a2a2a" stroke="#777" stroke-width="1.5">
@@ -658,7 +652,7 @@
 
       <div class="tile m-atr rv" id="mAtr">
         <h3>Phone on your back.</h3>
-        <p>Bend forward, lay the iPhone across your back. It reads the tilt and says it out loud.</p>
+        <p>Bend forward. It reads the tilt out loud.</p>
         <div class="vis m-vis">
           <svg viewBox="0 0 240 124" aria-hidden="true">
             <path d="M30 110 A90 90 0 0 1 210 110" fill="none" stroke="#000" stroke-width="2"/>
@@ -673,7 +667,7 @@
 
       <div class="tile m-bend rv">
         <h3>Bend-test photo.</h3>
-        <p>Mark the bumps of your spine and the two sides of your back. You get the height difference and which way the line bows.</p>
+        <p>Height difference and spine line.</p>
         <div class="vis m-vis">
           <svg viewBox="0 0 240 124" aria-hidden="true">
             <path d="M40 104 Q40 30 120 22 Q200 30 200 104" fill="#f2f2f2" stroke="#000" stroke-width="2"/>
@@ -688,7 +682,7 @@
 
       <div class="tile m-trend rv">
         <h3>One timeline.</h3>
-        <p>Every reading lands on a chart, so you compare yourself with yourself.</p>
+        <p>Compare yourself with yourself.</p>
         <div class="vis m-vis">
           <svg viewBox="0 0 240 124" aria-hidden="true">
             <g stroke="#d4d4d4" stroke-width="1"><path d="M20 20 H230 M20 60 H230 M20 100 H230"/></g>
@@ -702,7 +696,7 @@
         </div>
       </div>
     </div>
-    <p class="measure-note rv">X-ray angles from the image are estimates, labelled "est." Your report's number wins whenever you enter it. Photos and bend tests only compare you with yourself under the same setup. They don't diagnose anything.</p>
+    <p class="measure-note rv">Estimates for tracking change, not a diagnosis.</p>
   </div>
 </section>
 
@@ -717,7 +711,7 @@
     <div class="bento">
       <div class="tile t-lib rv">
         <h3>A library, sorted.</h3>
-        <p>Every exercise video you saved, in three shelves: Chest, Neck and Scoliosis. Tap a circle to filter, tap a video for cues and the dose the video gives.</p>
+        <p>Chest, Neck and Scoliosis shelves.</p>
         <div class="vis">
           <div class="circles">
             <div class="on"><span style="color:#fff"><svg><use href="#i-grid"/></svg></span>All</div>
@@ -737,7 +731,7 @@
 
       <div class="tile t-rounds rv">
         <h3>Rounds, not reps.</h3>
-        <p>Each video loops as many times as you set. Try it.</p>
+        <p>Set the loops. Try it.</p>
         <div class="vis">
           <div class="stepper"><button id="minus" aria-label="Fewer rounds">−</button><output id="rounds">×6</output><button id="plus" aria-label="More rounds">+</button></div>
           <div class="stepper-sub" id="roundsSub">Lateral Lunge · 2:00 total</div>
@@ -746,13 +740,13 @@
 
       <div class="tile t-cal rv">
         <h3>Days fill themselves in.</h3>
-        <p>Finish a session and the day turns black. Skipped half? You'll see that too.</p>
+        <p>Finish a session, the day turns black.</p>
         <div class="vis"><div class="cal" id="cal"></div></div>
       </div>
 
       <div class="tile t-custom rv">
         <h3>Customize the plan.</h3>
-        <p>Drag to reorder, add from any shelf, set the rounds. One tap brings back the Scoliosis Combo.</p>
+        <p>Drag, add, set rounds. One tap resets.</p>
         <div class="vis">
           <div class="drag" id="drag">
             <div><i>−</i>Thread the Needle<small>×12</small><s>≡</s></div>
@@ -765,19 +759,19 @@
 
       <div class="tile t-hands rv">
         <h3>Hands-free.</h3>
-        <p>On iPhone: tap to pause, swipe to skip. On Mac:</p>
+        <p>Tap to pause, swipe to skip. On Mac:</p>
         <div class="vis keys"><kbd>space</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>esc</kbd></div>
       </div>
 
       <div class="tile t-plat rv">
         <h3>Mac now. iPhone in TestFlight.</h3>
-        <p>One SwiftUI app. Prop the phone by the mat or train at your laptop. Turn on sync and both stay in step through a folder in your iCloud Drive.</p>
+        <p>One app, synced through your iCloud Drive.</p>
         <div class="vis devices"><div class="mac"><div class="mini"></div></div><div class="iph"><div class="mini"></div></div></div>
       </div>
 
       <div class="tile t-local rv">
         <h3>Yours, end to end.</h3>
-        <p>No account, no server of ours. Records and photos live on your phone and Mac. Sync goes only through your own iCloud Drive.</p>
+        <p>No account. No server of ours.</p>
         <div class="vis lock">0 KB<span class="label" style="display:block;margin-top:8px;letter-spacing:.16em">sent to us</span></div>
       </div>
     </div>
@@ -795,21 +789,20 @@
       <div class="card rv">
         <div class="label">Mac</div>
         <ol>
-          <li><span>Open the DMG and drag <em>Spine Care</em> into Applications.</span></li>
-          <li><span>Open it. If macOS blocks it, go to <em>System Settings → Privacy &amp; Security</em> and click <em>Open Anyway</em>.</span></li>
-          <li><span>Go to <em>Today</em> and press <em>Start</em>.</span></li>
+          <li><span>Drag <em>Spine Care</em> into Applications.</span></li>
+          <li><span>Blocked? <em>Privacy &amp; Security → Open Anyway</em>.</span></li>
+          <li><span>Open <em>Today</em>, press <em>Start</em>.</span></li>
         </ol>
-        <code>xattr -dr com.apple.quarantine "/Applications/SpineCare.app"</code>
       </div>
       <div class="card rv testflight">
         <div class="label">iPhone</div>
         <div class="tf-status"><span class="dot"></span>In TestFlight</div>
-        <p>The iPhone app is being tested with a small group through Apple's TestFlight. The public release comes after that.</p>
+        <p>Testing with a small group first.</p>
       </div>
       <div class="card note rv">
-        <div><b>Not a medical device</b>Spine Care doesn't diagnose or prescribe exercises. Its angles are estimates for tracking your own change, not a replacement for your X-ray report. Your physiotherapist has the final say on what you do and on which side.</div>
-        <div><b>Stop if it hurts</b>If pain gets worse or you feel numbness, stop, note it down and contact your therapist.</div>
-        <div><b>Your data, your devices</b>Videos, photos and records are stored locally. If you turn on sync, they go to your own iCloud Drive and nowhere else. Nothing is tracked or shared.</div>
+        <div><b>Not a medical device</b>Angles are estimates. Your X-ray report and your physio have the final say.</div>
+        <div><b>Stop if it hurts</b>Pain or numbness? Stop and contact your therapist.</div>
+        <div><b>Your data, your devices</b>Stored locally. Synced only through your own iCloud Drive.</div>
       </div>
     </div>
   </div>
