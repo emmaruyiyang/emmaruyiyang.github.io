@@ -337,6 +337,10 @@
     .install li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; border: 1px solid var(--ink); padding: 11px 13px; font-size: 15px; }
     .install li::before { content: "0" counter(s); font-family: var(--mono); font-weight: 700; }
     .install em { font-style: normal; font-weight: 700; }
+    .testflight { display: flex; flex-direction: column; }
+    .testflight .tf-status { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; font-size: clamp(28px, 3vw, 40px); font-weight: 800; letter-spacing: -.03em; }
+    .testflight .tf-status .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); animation: pulse 1.6s infinite; }
+    .testflight p { margin: 12px 0 0; color: #444; font-size: 15px; max-width: 420px; }
     code { display: block; margin-top: 10px; font-family: var(--mono); font-size: 12px; background: #fff; padding: 9px 11px; border: 1px solid #d0d0d0; word-break: break-all; }
     .card.note { background: var(--soft); border-color: var(--soft); grid-column: span 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; font-size: 14px; color: #444; }
     .card.note b { display: block; color: var(--ink); margin-bottom: 6px; font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
@@ -785,9 +789,23 @@
   <div class="wrap">
     <div class="sec-head rv">
       <div class="num">05 — Install</div>
-      <h2>Coming soon.<br><span class="muted">Mac first. iPhone is in TestFlight.</span></h2>
+      <h2>Get it on your Mac.<br><span class="muted">iPhone is in TestFlight.</span></h2>
     </div>
     <div class="install">
+      <div class="card rv">
+        <div class="label">Mac</div>
+        <ol>
+          <li><span>Open the DMG and drag <em>Spine Care</em> into Applications.</span></li>
+          <li><span>Open it. If macOS blocks it, go to <em>System Settings → Privacy &amp; Security</em> and click <em>Open Anyway</em>.</span></li>
+          <li><span>Go to <em>Today</em> and press <em>Start</em>.</span></li>
+        </ol>
+        <code>xattr -dr com.apple.quarantine "/Applications/SpineCare.app"</code>
+      </div>
+      <div class="card rv testflight">
+        <div class="label">iPhone</div>
+        <div class="tf-status"><span class="dot"></span>In TestFlight</div>
+        <p>The iPhone app is being tested with a small group through Apple's TestFlight. The public release comes after that.</p>
+      </div>
       <div class="card note rv">
         <div><b>Not a medical device</b>Spine Care doesn't diagnose or prescribe exercises. Its angles are estimates for tracking your own change, not a replacement for your X-ray report. Your physiotherapist has the final say on what you do and on which side.</div>
         <div><b>Stop if it hurts</b>If pain gets worse or you feel numbness, stop, note it down and contact your therapist.</div>
