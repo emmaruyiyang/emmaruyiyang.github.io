@@ -155,7 +155,7 @@
 
   /* small projects — half width, SAME height, always last */
   .item.small{grid-column:span 1;order:90}
-  .item.small .ph{aspect-ratio:.87}          /* half the width, matching height */
+  .item.small .ph{aspect-ratio:.87;filter:grayscale(1)}          /* half the width, matching height */
   .item.small .cap{font-size:12px;padding-top:8px}
   .item.small .cap small{font-size:10.5px}
   /* label that introduces the small row */
@@ -180,6 +180,9 @@
   .item:hover img, .item:hover video{transform:scale(1.07)}
   /* video cover: autoplays in view; poster sits underneath until it loads */
   .item .ph.has-video video{position:absolute;inset:0;opacity:1}
+
+  .item .preview-duck video{position:absolute;inset:0;opacity:0;pointer-events:none}
+  .item .preview-duck.is-playing video{opacity:1}
 
   /* typographic cover (no image) */
   .type-cover{
@@ -500,7 +503,7 @@ gtag('config', 'G-NNLC8ZYKC3');
   <p class="small-label">Studies</p>
 
   <a class="item small" data-cat="agent" data-year="2026" href="project/idea-post.html">
-    <span class="ph"><img loading="lazy" src="covers/idea-post.jpg" alt="Idea Post"></span>
+    <span class="ph"><img loading="lazy" src="covers/idea-post-mono.svg" alt="Idea Post"></span>
     <span class="cap">Idea Post<small>Idea Manager · Claude Agent</small></span>
   </a>
 
@@ -515,7 +518,7 @@ gtag('config', 'G-NNLC8ZYKC3');
   </a>
 
   <a class="item small" data-cat="creation" data-year="2026" href="https://www.ruyiyang.com/CodeDuck/" target="_blank" rel="noopener">
-    <span class="ph has-video"><img loading="lazy" src="covers/codeduck.jpg" alt="CodeDuck"><video preload="none" data-src="covers/codeduck.mp4" muted loop playsinline></video></span>
+    <span class="ph preview-duck"><img loading="lazy" src="covers/codeduck-mono.svg" alt="CodeDuck"><video preload="none" data-src="covers/codeduck.mp4" muted loop playsinline></video></span>
     <span class="cap">CodeDuck<small>Desktop Rubber-duck Companion</small></span>
   </a>
 
@@ -530,7 +533,7 @@ gtag('config', 'G-NNLC8ZYKC3');
   </a>
 
   <a class="item small" data-cat="agent" data-year="2026" href="https://www.ruyiyang.com/mbti-office/" target="_blank" rel="noopener">
-    <span class="ph"><img loading="lazy" src="covers/mbti-office.jpg" alt="MBTI Office"></span>
+    <span class="ph"><img loading="lazy" src="covers/mbti-office-mono.svg" alt="MBTI Office"></span>
     <span class="cap">MBTI Office<small>16 Persona Agents · Who Takes the Task?</small></span>
   </a>
 
@@ -907,6 +910,32 @@ const vidObserver = new IntersectionObserver(entries=>{
   });
 },{threshold:0.25, rootMargin:"200px"});
 document.querySelectorAll(".ph.has-video").forEach(ph=>vidObserver.observe(ph));
+
+/* Keep the illustrated cover until the preview actually starts. */
+document.querySelectorAll(".preview-duck").forEach(frame=>{
+  const card = frame.closest("a");
+  const video = frame.querySelector("video");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let hovered = false;
+  function syncPreview(){
+    if (!reduced.matches && (hovered || card.matches(":focus-visible"))) {
+      if (!video.src) video.src = video.dataset.src;
+      video.play().catch(()=>{});
+    } else {
+      video.pause();
+      frame.classList.remove("is-playing");
+    }
+  }
+  video.addEventListener("playing",()=>{
+    if (!video.paused) frame.classList.add("is-playing");
+  });
+  video.addEventListener("error",()=>frame.classList.remove("is-playing"));
+  card.addEventListener("pointerenter",e=>{ hovered = e.pointerType === "mouse"; syncPreview(); });
+  card.addEventListener("pointerleave",()=>{ hovered = false; syncPreview(); });
+  card.addEventListener("focus",syncPreview);
+  card.addEventListener("blur",syncPreview);
+  reduced.addEventListener("change",syncPreview);
+});
 
 /* counts */
 fs.forEach(btn=>{
