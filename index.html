@@ -294,6 +294,11 @@
   .arch-bottom .as{font-size:12.5px;color:var(--ink-2);margin-top:3px}
   .arch-bottom .ah{font-size:10.5px;color:var(--ink-2);letter-spacing:.12em;text-transform:uppercase;margin-top:12px}
 
+  /* ---------- personal intelligence dashboards: one quiet link ---------- */
+  .dash-entry{display:block;width:fit-content;margin:9vh auto 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);transition:color .25s}
+  .dash-entry:hover{color:var(--ink)}
+  body.beta .dash-entry{display:none}
+
   /* ---------- footer ---------- */
   .foot{
     padding:16vh clamp(24px,8vw,140px) 10vh;
@@ -574,6 +579,8 @@ gtag('config', 'G-NNLC8ZYKC3');
   <p class="hint-line">Drag or scroll to orbit</p>
 </div>
 
+
+<a class="dash-entry" href="dashboards/">Personal Intelligence Dashboards →</a>
 
 <div class="vote" id="vote">
   <span class="q" id="voteQ">Enjoyed this site?</span>
