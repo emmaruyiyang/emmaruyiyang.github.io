@@ -168,17 +168,27 @@
   }
   .item.hide{display:none}
   /* "More" — older studies stay folded until the visitor asks */
-  .item.small.more{order:92}
+  .item.more{order:92}
+  .item.more img, .item.more video{filter:none}   /* the More fold stays in colour */
   .gallery:not(.more-open) .item.more{display:none}
+  /* tag views (anything but All): no fold, no Dashboards link, every match shows */
+  body.filtered .gallery .item.more{display:block}
+  body.filtered .gallery .item.more.hide{display:none}
+  body.filtered .item.more:not(.small){order:88}   /* full-size cards join the main grid */
+  body.filtered .more-toggle{display:none !important}
+  body.filtered .dash-entry{display:none}
   .more-toggle{
     grid-column:1/-1;order:91;justify-self:start;
     font:inherit;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--ink-2);background:none;border:0;padding:4px 2px;cursor:pointer;
-    transition:color .3s;
+    color:var(--ink);font-weight:600;background:none;border:0;padding:4px 2px;cursor:pointer;
+    transition:opacity .3s;
   }
-  .more-toggle:hover{color:var(--ink)}
-  .more-toggle .ar{display:inline-block;margin-left:6px;transition:transform .4s cubic-bezier(.65,0,.35,1)}
-  .gallery.more-open .more-toggle .ar{transform:rotate(180deg)}
+  .more-toggle:hover{opacity:.6}
+  /* one arrow shared by More and the Dashboards link */
+  .ar{display:inline-block;width:9px;height:9px;margin-left:8px;vertical-align:0;
+      fill:none;stroke:currentColor;stroke-width:1.5;
+      transition:transform .4s cubic-bezier(.65,0,.35,1)}
+  .gallery.more-open .more-toggle .ar{transform:rotate(90deg)}   /* points right like Dashboards; turns down once open */
   body.beta .more-toggle{display:none}
   .item .ph{
     width:100%;overflow:hidden;position:relative;display:block;
@@ -310,7 +320,7 @@
   .arch-bottom .ah{font-size:10.5px;color:var(--ink-2);letter-spacing:.12em;text-transform:uppercase;margin-top:12px}
 
   /* ---------- personal intelligence dashboards: one quiet link ---------- */
-  .dash-entry{display:block;width:fit-content;margin:9vh auto 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);transition:color .25s}
+  .dash-entry{display:block;width:fit-content;margin:-12px 0 0 calc(clamp(24px,8vw,140px) + 2px);   /* left edge = gallery cards / More */font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);transition:color .25s}
   .dash-entry:hover{color:var(--ink)}
   body.beta .dash-entry{display:none}
 
@@ -436,43 +446,31 @@ gtag('config', 'G-NNLC8ZYKC3');
 
 <div class="filters" id="filters">
   <button class="f on" data-f="all">All</button>
-  <button class="f" data-f="featured">Featured</button>
   <button class="f" data-f="urban">Urban</button>
-  <button class="f" data-f="agent">Agents</button>
-  <button class="f" data-f="creation">AI Creation</button>
-  <button class="f" data-f="interaction">Interaction</button>
+  <button class="f" data-f="agent">Agents &amp; LLM</button>
+  <button class="f" data-f="multimodal">Multimodal Interaction</button>
   <button class="f" data-f="xr">VR/MR</button>
   <button class="f" data-f="fabrication">Fabrication/Robotics</button>
 </div>
 
 <div class="gallery" id="gallery">
 
-  <a class="item" data-feat data-cat="agent" data-year="2025" href="project/fitme.html">
+  <a class="item" data-cat="multimodal" data-year="2025" href="project/fitme.html">
     <span class="ph has-video"><img loading="lazy" src="covers/fitme.jpg" alt="FitMe"><video preload="none" data-src="covers/fitme.mp4" muted loop playsinline></video></span>
     <span class="cap">FitMe<small>AI Fashion Agent</small></span>
   </a>
 
-  <a class="item" data-feat data-cat="agent creation" data-year="2025" href="project/scrollmind.html">
+  <a class="item" data-cat="agent" data-year="2025" href="project/scrollmind.html">
     <span class="ph has-video"><img loading="lazy" src="covers/scrollmind.jpg" alt="ScrollMind"><video preload="none" data-src="covers/scrollmind.mp4" muted loop playsinline></video></span>
     <span class="cap">ScrollMind<small>Intent-controlled Feed</small></span>
   </a>
 
-  <a class="item" data-feat data-cat="interaction fabrication xr" data-year="2024" href="project/sensebox.html">
+  <a class="item" data-cat="multimodal fabrication xr" data-year="2024" href="project/sensebox.html">
     <span class="ph"><img loading="lazy" src="covers/sensebox.jpg" alt="SenseBox"></span>
     <span class="cap">SenseBox<span class="badge">Featured</span><small>MR Workspace</small></span>
   </a>
 
-  <a class="item" data-feat data-cat="urban" data-ord-urban="1" data-year="2023" href="project/streetview-color.html">
-    <span class="ph"><img loading="lazy" src="covers/streetview-color.jpg" alt="Street View Color"></span>
-    <span class="cap">Street View Color<small>SCI Q1 Publication</small></span>
-  </a>
-
-  <a class="item" data-feat data-cat="interaction urban xr" data-year="2026" href="project/pet-vision.html">
-    <span class="ph"><img loading="lazy" src="covers/petvision.jpg" alt="Pet Vision"></span>
-    <span class="cap">Pet's City Vision<small>Eye Tracking · Dog-height View</small></span>
-  </a>
-
-  <a class="item" data-feat data-cat="agent" data-year="2024" href="project/archinspire.html">
+  <a class="item" data-cat="agent" data-year="2024" href="project/archinspire.html">
     <span class="ph has-video"><img loading="lazy" src="covers/archinspire.jpg" alt="ArchInspire"><video preload="none" data-src="covers/archinspire.mp4" muted loop playsinline></video></span>
     <span class="cap">ArchInspire<small>Design-by-Analogy Copilot</small></span>
   </a>
@@ -482,54 +480,44 @@ gtag('config', 'G-NNLC8ZYKC3');
     <span class="cap">SkinMe<small>Skincare Agent · AC215</small></span>
   </a>
 
-  <a class="item" data-cat="interaction fabrication" data-year="2025" href="project/interactive-pavilion-fir-structure.html">
-    <span class="ph"><img loading="lazy" src="covers/whispering-fir.jpg" alt="Whispering Fir"></span>
-    <span class="cap">Whispering Fir<small>Interactive Pavilion</small></span>
-  </a>
-
-  <a class="item" data-cat="creation" data-year="2026" href="project/meme.html">
+  <a class="item" data-cat="multimodal" data-year="2026" href="project/meme.html">
     <span class="ph"><img loading="lazy" src="covers/memesonic.jpg" alt="MemeSonic"></span>
     <span class="cap">MemeSonic<small>Meme → Audio · MIT MMAI</small></span>
   </a>
 
-  <a class="item" data-feat data-cat="urban" data-ord-urban="4" data-year="2024" href="project/senseable-city-lab.html">
+  <a class="item" data-cat="urban" data-ord-urban="1" data-year="2023" href="project/streetview-color.html">
+    <span class="ph"><img loading="lazy" src="covers/streetview-color.jpg" alt="Street View Color"></span>
+    <span class="cap">Street View Color<small>SCI Q1 Publication</small></span>
+  </a>
+
+  <a class="item" data-cat="urban" data-ord-urban="2" data-year="2024" href="project/senseable-city-lab.html">
     <span class="ph"><img loading="lazy" src="covers/favela4d.jpg" alt="Favela 4D"></span>
     <span class="cap">Favela 4D<small>@ MIT Senseable City Lab</small></span>
   </a>
 
-  <a class="item" data-cat="urban" data-ord-urban="5" data-year="2024" href="project/socity-dao.html">
-    <span class="ph"><img loading="lazy" src="covers/greencommute.jpg" alt="GreenCommute"></span>
-    <span class="cap">GreenCommute<small>@ MIT Media Lab</small></span>
-  </a>
-
-  <a class="item" data-cat="urban" data-ord-urban="2" data-year="2023" href="project/treeplanter.html">
+  <a class="item" data-cat="urban" data-ord-urban="3" data-year="2023" href="project/treeplanter.html">
     <span class="ph"><img loading="lazy" src="covers/treeplanter.jpg" alt="TreePlanter"></span>
     <span class="cap">TreePlanter<small>Generative Urban Greenery</small></span>
   </a>
 
-  <a class="item" data-cat="urban" data-ord-urban="3" data-year="2023" href="project/hengfu.html">
-    <span class="ph"><img loading="lazy" src="covers/hengfu.jpg" alt="Hengfu Vitality"></span>
-    <span class="cap">Hengfu Vitality<small>pix2pix Facade Generator</small></span>
-  </a>
-
   <p class="small-label">Studies</p>
 
-  <a class="item small" data-cat="interaction" data-year="2026" href="spine-care/" target="_blank" rel="noopener">
+  <a class="item small" data-cat="multimodal" data-year="2026" href="spine-care/" target="_blank" rel="noopener">
     <span class="ph"><img loading="lazy" src="covers/spine-care.jpg" alt="Spine Care"></span>
     <span class="cap">Spine Care<small>Health · Scoliosis Routine on Autoplay</small></span>
   </a>
 
-  <a class="item small" data-color data-cat="interaction" data-year="2026" href="https://www.ruyiyang.com/KeyJam/" target="_blank" rel="noopener">
+  <a class="item small" data-color data-cat="multimodal" data-year="2026" href="https://www.ruyiyang.com/KeyJam/" target="_blank" rel="noopener">
     <span class="ph"><img loading="lazy" src="covers/keyjam.jpg" alt="KeyJam"></span>
     <span class="cap">KeyJam<small>Music · Turns Typing into Sound</small></span>
   </a>
 
-  <a class="item small" data-color data-cat="interaction creation" data-year="2026" href="https://www.ruyiyang.com/nienie/" target="_blank" rel="noopener">
+  <a class="item small" data-color data-cat="multimodal" data-year="2026" href="https://www.ruyiyang.com/nienie/" target="_blank" rel="noopener">
     <span class="ph has-video"><img loading="lazy" src="covers/nienie.jpg" alt="Nienie"><video preload="none" data-src="covers/nienie.mp4" muted loop playsinline></video></span>
     <span class="cap">Nienie<small>Interactive Effects · Digital Squishy Toy</small></span>
   </a>
 
-  <a class="item small" data-color data-cat="creation" data-year="2026" href="https://www.ruyiyang.com/CodeDuck/" target="_blank" rel="noopener">
+  <a class="item small" data-color data-cat="agent" data-year="2026" href="https://www.ruyiyang.com/CodeDuck/" target="_blank" rel="noopener">
     <span class="ph"><img loading="lazy" src="covers/codeduck.jpg" alt="CodeDuck"></span>
     <span class="cap">CodeDuck<small>Developer Tools · See What Claude Code Is Doing</small></span>
   </a>
@@ -544,26 +532,46 @@ gtag('config', 'G-NNLC8ZYKC3');
     <span class="cap">MBTI Office<small>Workplace Simulation · Who Takes the Task?</small></span>
   </a>
 
-  <a class="item small" data-color data-cat="agent interaction" data-year="2026" href="hi-skydive/" target="_blank" rel="noopener">
+  <a class="item small" data-color data-cat="multimodal" data-year="2026" href="hi-skydive/" target="_blank" rel="noopener">
     <span class="ph"><img loading="lazy" src="covers/hi-skydive.jpg" alt="Hi Skydive"></span>
-    <span class="cap">Hi Skydive<small>Voice Assistant · Wake ChatGPT by Voice</small></span>
+    <span class="cap">Hi Skydive<small>Voice + Vision · Wake Skydive by Voice, Point to Show It</small></span>
   </a>
 
-  <button class="more-toggle" id="moreToggle" type="button" aria-expanded="false">More<span class="ar">↓</span></button>
+  <button class="more-toggle" id="moreToggle" type="button" aria-expanded="false">More<svg class="ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h10M7 2l4 4-4 4"/></svg></button>
 
-  <a class="item small more" data-cat="creation interaction" data-year="2026" href="project/gesture-music.html">
+  <a class="item more" data-cat="urban xr" data-ord-urban="4" data-year="2026" href="project/pet-vision.html">
+    <span class="ph"><img loading="lazy" src="covers/petvision.jpg" alt="Pet Vision"></span>
+    <span class="cap">Pet's City Vision<small>Urban Perception · A Walk at Dog's Eye Height</small></span>
+  </a>
+
+  <a class="item more" data-cat="fabrication" data-year="2025" href="project/interactive-pavilion-fir-structure.html">
+    <span class="ph"><img loading="lazy" src="covers/whispering-fir.jpg" alt="Whispering Fir"></span>
+    <span class="cap">Whispering Fir<small>Interactive Architecture · Light That Answers Sound</small></span>
+  </a>
+
+  <a class="item more" data-cat="urban" data-ord-urban="5" data-year="2024" href="project/socity-dao.html">
+    <span class="ph"><img loading="lazy" src="covers/greencommute.jpg" alt="GreenCommute"></span>
+    <span class="cap">GreenCommute<small>Urban Mobility · Rewards for Green Commuting</small></span>
+  </a>
+
+  <a class="item more" data-cat="urban" data-ord-urban="6" data-year="2023" href="project/hengfu.html">
+    <span class="ph"><img loading="lazy" src="covers/hengfu.jpg" alt="Hengfu Vitality"></span>
+    <span class="cap">Hengfu Vitality<small>Urban Vitality · Street Data + pix2pix Facades</small></span>
+  </a>
+
+  <a class="item more" data-cat="fabrication" data-year="2023" href="project/robotic.html">
+    <span class="ph"><img loading="lazy" src="covers/robotic.jpg" alt="Robotic Restoration"></span>
+    <span class="cap">Robotic Restoration<small>Art Restoration · Robot-painted Classics</small></span>
+  </a>
+
+  <a class="item small more" data-cat="multimodal" data-year="2026" href="project/gesture-music.html">
     <span class="ph"><img loading="lazy" src="covers/gestural-stream.jpg" alt="Gestural Stream"></span>
     <span class="cap">Gestural Stream<small>Hands-free Video · Control While Cooking</small></span>
   </a>
 
-  <a class="item small more" data-cat="creation" data-year="2026" href="project/lookalike.html">
+  <a class="item small more" data-cat="multimodal" data-year="2026" href="project/lookalike.html">
     <span class="ph"><img loading="lazy" src="covers/lookalike.jpg" alt="Lookalike"></span>
     <span class="cap">Lookalike<small>Social · Find Your Celebrity Lookalike</small></span>
-  </a>
-
-  <a class="item small more" data-cat="fabrication creation" data-year="2023" href="project/robotic.html">
-    <span class="ph"><img loading="lazy" src="covers/robotic.jpg" alt="Robotic Restoration"></span>
-    <span class="cap">Robotic Restoration<small>Art Restoration · Robot-painted Classics</small></span>
   </a>
 
   <a class="item small more" data-cat="fabrication xr" data-year="2024" href="project/chair.html">
@@ -583,7 +591,7 @@ gtag('config', 'G-NNLC8ZYKC3');
 
 
   <!-- Motion Stream: temporarily hidden
-  <a class="item small" data-cat="creation" data-year="2026" href="project/dance-music.html">
+  <a class="item small" data-cat="multimodal" data-year="2026" href="project/dance-music.html">
     <span class="ph"><img loading="lazy" src="covers/motion-stream.jpg" alt="Motion Stream"></span>
     <span class="cap">Motion Stream<small>Dance → Music · WIP</small></span>
   </a>
@@ -597,7 +605,7 @@ gtag('config', 'G-NNLC8ZYKC3');
 </div>
 
 
-<a class="dash-entry" href="dashboards/">Personal Intelligence Dashboards →</a>
+<a class="dash-entry" href="dashboards/">Personal Intelligence Dashboards<svg class="ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h10M7 2l4 4-4 4"/></svg></a>
 
 <div class="vote" id="vote">
   <span class="q" id="voteQ">Enjoyed this site?</span>
@@ -652,11 +660,9 @@ let beta = false, wheelOff = 0;
 const SPACING = 13; // degrees between cards
 
 let curFilter = "all";
-/* "featured" = hand-picked cards marked data-feat */
 const showsIn = (it,f)=>{
   const cats = it.dataset.cat.split(" ");
   if(f==="all") return true;
-  if(f==="featured") return it.hasAttribute("data-feat");
   return cats.includes(f);
 };
 const ordOf = it=>{
@@ -665,7 +671,7 @@ const ordOf = it=>{
 };
 /* orbit lays cards out chronologically — oldest on the left, newest on the right */
 const yearOf = it=>parseInt(it.dataset.year||"0");
-const folded = it=>it.classList.contains("more") && !galleryEl.classList.contains("more-open");
+const folded = it=>it.classList.contains("more") && !galleryEl.classList.contains("more-open") && curFilter==="all";
 const visible = ()=>items.filter(i=>!i.classList.contains("hide") && !folded(i))
                         .sort((a,b)=>yearOf(a)-yearOf(b));
 const applyOrder = ()=>items.forEach(it=>{
@@ -781,6 +787,7 @@ fs.forEach(btn=>{
     btn.classList.add("on");
     const f = btn.dataset.f;
     curFilter = f;
+    document.body.classList.toggle("filtered", f!=="all");
     try{ sessionStorage.setItem("filter", f); }catch(e){}
     /* give every tab its own link: emmaruyiyang.com/#agent */
     const url = location.pathname + location.search + (f==="all" ? "" : "#"+f);
