@@ -466,7 +466,8 @@ async function addItems(incoming){
 async function selectCloset(mode){
   closetMode=mode;localStorage.setItem('fitme:closetMode',mode);cat='all';
   TK='wardrobe-taste:'+mode;T={w:{},seen:{}};
-  try{T=Object.assign(T,JSON.parse(localStorage.getItem(TK)||'{}'))}catch(e){}
+  try{const saved=localStorage.getItem(TK);   // sample closet starts from the owner's ratings until the visitor rates or resets
+    T=Object.assign(T,saved?JSON.parse(saved):mode==='sample'&&sample.taste?JSON.parse(JSON.stringify(sample.taste)):{})}catch(e){}
   gone=new Set();try{gone=new Set(JSON.parse(localStorage.getItem('wardrobe-deleted:'+mode)||'[]'))}catch(e){}
   if(mode==='sample'){items=sample.items;looks=pairs=sample.looks;tags=sample.tags;style=null}
   else{items=personalItems;tags={};items.forEach((i,k)=>tags[pad(k)]=basicTags(i));style=null;buildLocalLooks()}
