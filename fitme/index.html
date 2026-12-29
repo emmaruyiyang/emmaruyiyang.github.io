@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="fitme-static" content="1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitMe Wardrobe · Ruyi Yang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--mute:light-dark(#767676,#8c8c8c);--line:light-dark(#e6e6e6,#262626);--tile:light-dark(#f4f4f4,#141414)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.wx{font-size:14px;color:var(--mute);text-align:right}
+.wx b{color:var(--ink);font-weight:500}
+.wx button{border:0;background:none;padding:0;color:var(--mute);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#wxDlg{max-width:380px}
+.wxf{padding:28px;display:grid;gap:16px}
+.wxf h2{margin:0;font-size:18px;font-weight:500}
+.wxf label{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+.wxf input{height:44px;border:1px solid var(--line);padding:0 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg)}
+.wxmsg{margin:0;font-size:13px;color:var(--mute);min-height:1em}
+.wxa{display:flex;gap:10px;justify-content:flex-end}
+header{padding-block:clamp(32px,6vw,72px) 20px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.05;font-weight:700;letter-spacing:-.02em;margin:0}
+.count{color:var(--mute);font-size:15px}
+.count b{color:var(--ink);font-weight:500}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ink)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-block:10px}
+.cats{display:flex;gap:4px 18px;flex-wrap:wrap;flex:1 1 520px}
+.cats button{background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer;color:var(--mute);border-bottom:1px solid transparent;white-space:nowrap}
+.cats button sup{font-size:11px;margin-left:2px}
+.cats button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.cats button:hover{color:var(--ink)}
+.tools{display:flex;gap:10px;flex:1 1 300px;justify-content:flex-end}
+.tools input,.tools select{height:44px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;border-radius:0}
+.tools input{flex:1;min-width:120px}
+.tools input:focus,.tools select:focus,button:focus-visible,.card:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+main{padding-block:28px 72px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,42vw),1fr));gap:36px 20px}
+.card{display:block;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.ph{aspect-ratio:3/4;background:var(--tile);overflow:hidden;display:grid;place-items:center}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.card:hover .ph img{transform:scale(1.03)}
+.ph span{color:var(--mute);font-size:13px;padding:12px;text-align:center}
+.meta{padding-top:10px;display:grid;gap:2px}
+.nm{font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sub{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
+.sub b{color:var(--ink);font-weight:500}
+.empty{padding:80px 0;color:var(--mute);text-align:center}
+dialog{border:0;padding:0;max-width:min(920px,94vw);width:100%;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.dl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.dl .ph{aspect-ratio:auto;min-height:320px;max-height:82vh}
+.dl .ph img{object-fit:contain}
+.info{padding:28px;display:flex;flex-direction:column;gap:18px;position:relative}
+.info h2{font-size:18px;line-height:1.4;font-weight:500;margin:0;padding-right:36px}
+.info dl{margin:0;display:grid;grid-template-columns:5.5em 1fr;gap:10px 12px;font-size:14px}
+.info dt{color:var(--mute)}.info dd{margin:0}
+.price{font-size:28px;font-weight:700;letter-spacing:-.01em}
+.info a{color:var(--ink);text-underline-offset:4px}
+.acts{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.del{border:0;background:none;padding:10px 0;color:var(--mute);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.del:hover{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);display:flex;gap:20px;align-items:center;padding:12px 18px;font-size:14px;z-index:20}
+.toast[hidden]{display:none}
+.toast button{border:0;background:none;color:inherit;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:6px 0}
+footer button{border:0;background:none;color:var(--ink);font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:0;margin-left:12px}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;background:none;font-size:24px;cursor:pointer;line-height:1}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding-block:20px 32px}
+@media(max-width:640px){.dl{grid-template-columns:1fr}.dl .ph{max-height:56vh}.tools{flex-basis:100%}}
+.views{display:flex;gap:24px;margin-top:14px}
+.views a{color:var(--mute);text-decoration:none;padding:10px 0;border-bottom:1px solid transparent;font-size:16px}
+.views a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink)}
+#looksView{border-top:1px solid var(--ink);padding-top:36px}
+.deckwrap{display:grid;gap:56px;justify-items:center}
+.deckwrap>.deckcol{width:min(560px,100%)}
+.deckwrap>.taste{width:100%;max-width:1100px}
+.taste:not(:empty){border-top:1px solid var(--line);padding-top:32px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:0 56px}
+.deck{position:relative;aspect-ratio:7/8;touch-action:pan-y;user-select:none}
+.oc{position:absolute;inset:0;display:grid;grid-template-columns:1.4fr 1fr;background:#fff;color:#111;box-shadow:0 1px 0 var(--line),0 10px 30px rgba(0,0,0,.08);transition:transform .35s ease,opacity .35s ease;cursor:grab}
+.oc.drag{transition:none;cursor:grabbing}
+.oc.under{transform:scale(.96) translateY(10px);pointer-events:none}
+.oc .main{background:#f2f1ef;position:relative;overflow:hidden}
+.oc .main img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.oc .main.ai img{object-fit:cover;object-position:50% 30%}
+.oc .side{display:grid;grid-template-rows:1fr 1fr;padding:14px 10px;gap:10px}
+.oc .side{min-height:0;overflow:hidden}
+.oc .side.has-x{grid-template-rows:minmax(0,1fr) minmax(0,1fr) minmax(0,.85fr)}
+.oc .side .pc{grid-template-rows:minmax(0,1fr) auto}
+.oc .xs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:8px;min-height:0;border-top:1px solid #eee;padding-top:10px}
+.oc .xs .pc{display:block;width:100%;height:100%;min-height:0}
+.oc .xs img{width:100%;height:100%;object-fit:contain}
+.oc .pc{display:grid;grid-template-rows:1fr auto;text-align:center;min-height:0;border:0;background:none;padding:0;cursor:pointer;color:inherit;font:inherit}
+.oc .pc img{width:100%;height:100%;object-fit:contain;min-height:0;pointer-events:none}
+.oc .pc b{display:block;font-size:12px;font-weight:600;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oc .pc span{font-size:12px;color:#666}
+.oc .cap{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;background:linear-gradient(transparent,rgba(242,241,239,.95) 40%)}
+.oc .cap h3{margin:0;font-size:17px;font-weight:500;line-height:1.25}
+.oc .cap p{margin:4px 0 0;font-size:13px;line-height:1.45;color:#555}
+.stamp{position:absolute;top:18px;padding:4px 10px;border:2px solid;font-weight:700;letter-spacing:.08em;font-size:15px;opacity:0;transform:rotate(-8deg)}
+.stamp.y{left:18px;color:#111}.stamp.n{right:18px;color:#999;transform:rotate(8deg)}
+.score{position:absolute;top:12px;right:12px;font-size:12px;background:#111;color:#fff;padding:3px 8px}
+.btns{display:flex;justify-content:center;gap:16px;margin-top:22px}
+.btns button{flex:1;min-width:0;max-width:240px;min-height:48px;padding:12px 24px;border:1px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.btns button#yes{background:var(--ink);color:var(--bg)}
+.btns button:disabled{opacity:.35;cursor:default}
+.hint{color:var(--mute);font-size:13px;text-align:center;margin-top:10px}
+.done{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:12px;border:1px dashed var(--line);color:var(--mute)}
+.done button{justify-self:center}
+.taste h2{font-size:13px;font-weight:500;color:var(--mute);margin:0 0 14px;text-transform:uppercase;letter-spacing:.08em}
+.taste ol{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:8px;font-size:14px}
+.taste li{display:grid;grid-template-columns:1fr 64px;gap:12px;align-items:center}
+.taste .bar2{height:6px;background:var(--line);position:relative}
+.taste .bar2 i{position:absolute;top:0;bottom:0;background:var(--ink)}
+.liked{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:28px}
+.liked button{border:0;padding:0;background:#f2f1ef;cursor:zoom-in;display:block}
+.liked img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;transition:opacity .2s}
+.liked button:hover img{opacity:.85}
+#lookDlg{max-width:min(1000px,94vw)}
+.lkd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.lkd>img{width:100%;max-height:88vh;object-fit:contain;background:#f2f1ef;display:block}
+.lkd .info .pcs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lkd .pcs button{border:1px solid var(--line);background:#fff;padding:4px;cursor:pointer;aspect-ratio:1}
+.lkd .pcs img{width:100%;height:100%;object-fit:contain;display:block}
+.lkd .info p{margin:0;color:var(--mute);font-size:14px;line-height:1.55}
+@media(max-width:700px){.lkd{grid-template-columns:1fr}.lkd>img{max-height:62vh}}
+.prof{border-top:1px solid var(--line);padding-top:20px;margin-bottom:22px}
+.prof p{font-size:14px;line-height:1.55;margin:0 0 10px}
+.prof .kw{color:var(--mute);font-size:13px}
+.gen{width:100%;padding:12px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:inherit;font-size:15px;cursor:pointer;margin-top:6px}
+.gen:disabled{opacity:.35;cursor:default}
+.prog{color:var(--mute);font-size:13px;margin-top:10px!important}.prog.err{color:var(--ink)}
+.tagb{position:absolute;top:12px;left:12px;font-size:12px;background:#fff;color:#111;padding:3px 8px}
+.taste .reset{border:0;background:none;padding:0;color:var(--mute);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
+@media(prefers-reduced-motion:reduce){.ph img{transition:none}}
+
+#closetModes{display:flex;gap:12px;flex-wrap:wrap}
+#closetModes[hidden]{display:none}
+.plain-button,#closetModes button,.upload-action{border:1px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);padding:12px 22px;min-height:48px;font:inherit;cursor:pointer;box-shadow:none;text-align:center}
+#closetModes button[aria-pressed=true],.primary-action{background:var(--ink);color:var(--bg)}
+.header-actions{display:flex;flex-direction:column;align-items:flex-end;gap:16px}
+#uploadDialog{max-width:min(960px,94vw);max-height:90dvh;overflow:auto;padding:32px}
+.upload-head{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:28px}
+.upload-head h2{font-size:26px;letter-spacing:-.02em;margin:0;font-weight:500}
+.upload-close{position:static;flex-shrink:0}
+.upload-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:28px}
+.upload-card{border:1px solid var(--line);padding:24px;min-width:0}
+.upload-card h3{font-size:18px;font-weight:500;margin:0 0 20px}
+#photoForm{display:grid;gap:18px}
+.camera-frame{border:1px dashed var(--mute);background:var(--tile);color:var(--ink);width:100%;aspect-ratio:4/3;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer;font:inherit;overflow:hidden}
+.camera-frame svg{width:36px;height:36px;stroke:currentColor;fill:none;stroke-width:1.3}
+.camera-frame img{width:100%;height:100%;object-fit:contain}
+.upload-card label{display:flex;flex-direction:column;gap:8px;font-size:13px}
+.upload-card input:not([type=file]),.upload-card select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink);padding:10px 12px;font:inherit;font-size:16px}
+.photo-pick{position:relative}
+.photo-menu{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-width:200px;background:var(--bg);border:1px solid var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:2}
+.photo-menu.open{display:block}
+@media(hover:hover){.photo-pick:hover .photo-menu{display:block}.photo-pick:hover .camera-frame{filter:brightness(.96)}}
+.photo-menu button{display:block;width:100%;border:0;background:none;color:var(--ink);font:inherit;font-size:15px;padding:14px 18px;text-align:left;cursor:pointer}
+.photo-menu button+button{border-top:1px solid var(--line)}
+.photo-menu button:hover,.photo-menu button:focus-visible{background:var(--tile)}
+.upload-actions{display:flex;gap:10px;flex-wrap:wrap}
+.upload-actions[hidden]{display:none}
+.upload-card[hidden]{display:none}
+.upload-grid:has(#importCard[hidden]){grid-template-columns:1fr;max-width:520px}
+.upload-actions .upload-action{flex:1;padding:10px 12px;font-size:14px}
+.upload-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.guide-steps{list-style:none;counter-reset:step;padding:0;margin:0 0 28px;display:grid;gap:24px}
+.guide-steps li{counter-increment:step;display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;font-size:14px}
+.guide-steps li::before{content:counter(step,decimal-leading-zero);font-size:12px;color:var(--mute);padding-top:2px}
+.guide-steps strong{display:block;font-weight:500;margin-bottom:5px}
+.guide-steps span{color:var(--mute);font-size:13px;line-height:1.6}
+.file-note{font-size:12px;color:var(--mute);margin:12px 0 0}
+#importStatus:empty{display:none}
+#importStatus{font-size:14px;margin:24px 0 0;line-height:1.5}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:640px){#uploadDialog{padding:20px}.upload-grid{grid-template-columns:1fr;gap:20px}.upload-card{padding:20px}.upload-fields{grid-template-columns:1fr}#closetModes button{flex:1;padding-inline:16px}.header-actions{gap:12px}.upload-head h2{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap"><header><div><h1>Wardrobe</h1>
+  <nav class="views" aria-label="View"><a href="#closet" id="vC">Closet</a><a href="#looks" id="vL">Looks</a></nav></div>
+  <div class="header-actions"><button class="plain-button" type="button" id="openUpload">Add clothes +</button><div class="wx" id="wx"></div><div class="count" id="count"></div></div></header></div>
+<dialog id="wxDlg" aria-labelledby="wxTitle"><form id="wxForm" class="wxf" method="dialog">
+  <h2 id="wxTitle">Weather location</h2>
+  <button type="button" class="plain-button" id="wxHere">Use my current location</button>
+  <label>Or a city<input id="wxCity" placeholder="e.g. Shanghai" autocomplete="address-level2"></label>
+  <p class="wxmsg" id="wxMsg"></p>
+  <div class="wxa"><button type="button" class="plain-button" id="wxCancel">Cancel</button><button class="plain-button primary-action" type="submit">Save</button></div>
+</form></dialog>
+<section class="wrap" style="padding-block:16px 28px">
+<div id="closetModes" hidden><button type="button" id="sampleMode">Sample closet</button> <button type="button" id="personalMode">My closet</button></div>
+</section>
+<dialog id="uploadDialog" aria-labelledby="uploadTitle">
+  <div class="upload-head"><h2 id="uploadTitle">Add to your closet</h2><button type="button" id="closeUpload" class="x upload-close" aria-label="Close upload">×</button></div>
+  <div class="upload-grid">
+    <section class="upload-card"><h3>Add an item</h3>
+      <form id="photoForm">
+        <div class="photo-pick" id="photoPick">
+        <button id="cameraFrame" class="camera-frame" type="button" aria-label="Add an item photo" aria-haspopup="menu" aria-expanded="false" aria-controls="photoOptions">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h10l4-6h8l4 6h10v26H6z"/><circle cx="24" cy="26" r="9"/></svg><span>Add a photo</span>
+        </button>
+        <div class="photo-menu" id="photoOptions" role="menu"><button role="menuitem" id="takePhoto" type="button">Take photo</button><button role="menuitem" id="choosePhoto" type="button">Choose from library</button></div>
+        </div>
+        <input class="visually-hidden" tabindex="-1" id="camera" type="file" accept="image/*" capture="environment" aria-label="Take a photo">
+        <input class="visually-hidden" tabindex="-1" id="photo" type="file" accept="image/*" aria-label="Choose an item photo">
+        <div class="upload-fields"><label>Item name<input id="photoName" required maxlength="120" placeholder="Black casual shirt"></label>
+        <label>Category<select id="photoCat"><option value="上装">Tops</option><option value="下装">Bottoms</option><option value="连衣裙/套装">Dresses & sets</option><option value="外套">Outerwear</option><option value="鞋">Shoes</option><option value="包">Bags</option><option value="配饰">Accessories</option></select></label></div>
+        <button class="plain-button primary-action" type="submit">Add item</button>
+      </form>
+    </section>
+    <section class="upload-card" id="importCard"><h3>Import Taobao orders</h3>
+      <ol class="guide-steps">
+        <li><div><strong>Prepare your order file</strong><span>Use your saved Taobao order records in Excel format (.xlsx).</span></div></li>
+        <li><div><strong>Check the columns</strong><span>Include a product-name column. Category, item details and image links help build your closet.</span></div></li>
+        <li><div><strong>Upload to your closet</strong><span>Choose the file below. Duplicate items are merged and completed refunds are skipped.</span></div></li>
+      </ol>
+      <input class="visually-hidden" tabindex="-1" id="excel" type="file" accept=".xlsx" aria-label="Upload Taobao Excel file">
+      <button class="plain-button" type="button" id="chooseExcel">Upload Excel ↑</button>
+      <p class="file-note">.xlsx · Up to 10 MB</p>
+    </section>
+  </div>
+  <p id="importStatus" role="status" aria-live="polite"></p>
+</dialog>
+<div id="closetView">
+<div class="bar"><div class="wrap">
+  <div class="cats" id="cats" role="group" aria-label="Category"></div>
+</div></div>
+<main class="wrap"><div class="grid" id="grid"><p class="empty">Loading…</p></div></main>
+</div>
+<main class="wrap" id="looksView" hidden><div class="deckwrap">
+  <div class="deckcol"><div class="deck" id="deck" aria-live="polite"></div>
+    <div class="btns"><button type="button" id="no">Pass</button><button type="button" id="yes">Like</button></div>
+    </div>
+  <aside class="taste" id="taste"></aside></div></main>
+<div class="wrap"><footer>Fitme<span id="gone"></span></footer></div>
+<div class="toast" id="toast" role="status" hidden><span id="tmsg"></span><button type="button" id="undo">Undo</button></div>
+<dialog id="lookDlg" aria-label="Look"><div class="lkd" id="lookBody"></div></dialog>
+<dialog id="dlg" aria-label="Item details"><div class="dl" id="dlb"></div></dialog>
+
+<script>
+{
+const EN={'上装':'Tops','下装':'Bottoms','连衣裙/套装':'Dresses & sets','外套':'Outerwear','运动服':'Activewear','内衣':'Lingerie','睡衣/家居服':'Loungewear','泳装':'Swimwear','鞋':'Shoes','包':'Bags','帽子/围巾/手套':'Hats & scarves','配饰':'Accessories','包挂':'Bag charms','袜子':'Socks'};
+const ORDER=Object.keys(EN),L=c=>EN[c]||c;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let items=[],cat='all',publicMode=false,closetMode='sample',sample=null;
+const STATIC=!!document.querySelector('meta[name=fitme-static]');   // set by build_public.py: no server, sample data from sample.json
+let personalItems=[];
+try{const s=JSON.parse(localStorage.getItem('wardrobe')||'{}');if(s.cat)cat=s.cat}catch(e){}
+const save=()=>{try{localStorage.setItem('wardrobe',JSON.stringify({cat}))}catch(e){}};
+const key=it=>it.id||it.img||(it.u+'|'+it.s+'|'+it.n);
+let gone=new Set();try{gone=new Set(JSON.parse(localStorage.getItem('wardrobe-deleted')||'[]'))}catch(e){}
+const saveGone=()=>{try{localStorage.setItem(publicMode?'wardrobe-deleted:'+closetMode:'wardrobe-deleted',JSON.stringify([...gone]))}catch(e){}};
+const live=it=>it&&!it.hidden&&!gone.has(key(it));
+const pic=it=>it.img?`<img src="${esc(it.img)}" alt="${esc(it.n)}" loading="lazy">`:`<span>Image unavailable</span>`;
+
+function cats(){
+  const n={};items.filter(live).forEach(i=>n[i.c]=(n[i.c]||0)+1);
+  const list=ORDER.filter(c=>n[c]);
+  if(cat!=='all'&&!list.includes(cat))cat='all';
+  $('cats').innerHTML=list.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(L(c))}<sup>${n[c]}</sup></button>`).join('');
+}
+function render(){
+  let v=items.filter(i=>live(i)&&(cat==='all'||i.c===cat));
+  v.sort((a,b)=>(b.d||'').localeCompare(a.d||''));   // newest first
+  $('count').innerHTML=`<b>${v.length}</b> ${v.length===1?'piece':'pieces'}${cat==='all'?'':' · '+esc(L(cat))}`;
+  $('grid').innerHTML=v.length?v.map(i=>`<button class="card" type="button" data-i="${items.indexOf(i)}">
+    <div class="ph">${pic(i)}</div>
+    <div class="meta"><div class="sub"><span>${esc(L(i.c))}</span></div></div></button>`).join('')
+    :'<p class="empty">Nothing matches</p>';
+}
+function open(i){
+  const it=items[i];
+  $('dlb').innerHTML=`<div class="ph">${pic(it)}</div><div class="info">
+    <button class="x" type="button" id="x" aria-label="Close">×</button>
+    <h2>${esc(it.n)}</h2>
+    ${+it.p?`<div class="price">¥${esc(it.p)}</div>`:''}
+    <dl><dt>Category</dt><dd>${esc(L(it.c))}</dd>${it.s?`<dt>Details</dt><dd>${esc(it.s)}</dd>`:''}
+    ${it.q&&it.q!=='1'?`<dt>Qty</dt><dd>${esc(it.q)}</dd>`:''}${it.shop?`<dt>Shop</dt><dd>${esc(it.shop)}</dd>`:''}${(it.dates||[it.d]).filter(Boolean).length?`<dt>Bought</dt><dd>${(it.dates||[it.d]).filter(Boolean).map(esc).join('<br>')}${it.times>1?` (${it.times} times)`:''}</dd>`:''}</dl>
+    <div class="acts">${/^https?:\/\//.test(it.u)?`<a href="${esc(it.u)}" target="_blank" rel="noopener">View on Taobao →</a>`:'<span></span>'}<button class="del" type="button" data-del="${i}">Delete from wardrobe</button></div></div>`;
+  $('dlg').showModal();
+}
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=cat===b.dataset.c?'all':b.dataset.c;cats();render();save()});
+$('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(+c.dataset.i)});
+$('dlg').addEventListener('click',e=>{
+  if(e.target.id==='x'||e.target===$('dlg'))$('dlg').close();
+  else if(e.target.dataset.del)del(+e.target.dataset.del);
+});
+let last=null,tt;
+function refresh(){cats();render();renderLooks();route(true);
+  $('gone').innerHTML=gone.size?` · ${gone.size} deleted<button type="button" id="restore">Restore all</button>`:'';}
+function del(i){
+  const k=key(items[i]);gone.add(k);saveGone();last=k;$('dlg').close();refresh();
+  $('tmsg').textContent='Deleted from wardrobe';$('toast').hidden=false;
+  clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,7000);
+}
+$('undo').addEventListener('click',()=>{if(last){gone.delete(last);saveGone();last=null}$('toast').hidden=true;refresh()});
+$('gone').addEventListener('click',e=>{if(e.target.id==='restore'){gone.clear();saveGone();$('toast').hidden=true;refresh()}});
+
+let looks=[],tags={},pairs=[],style=null,job=null;
+const pad=i=>String(i).padStart(3,'0');
+const crop=i=>`looks/crops/${pad(i)}.jpg`;
+// ---- taste model: online logistic regression over outfit features ----
+let TK='wardrobe-taste';
+let T={w:{},seen:{}};try{T=Object.assign(T,JSON.parse(localStorage.getItem(TK)||'{}'))}catch(e){}
+const saveT=()=>{try{localStorage.setItem(TK,JSON.stringify(T))}catch(e){}};
+const pid=p=>p.top+'_'+p.bottom;
+const shot=p=>p.local?items[p.top]?.img||'':p.ai||`looks/ai/${pad(p.top)}_${pad(p.bottom)}.jpg`;
+function feats(p){
+  const t=tags[pad(p.top)],b=tags[pad(p.bottom)],f={bias:1};if(!t||!b)return f;
+  t.style.forEach(x=>f['Top · '+x]=1);b.style.forEach(x=>f['Bottom · '+x]=1);
+  f['Colours · '+t.family+' + '+b.family]=1;
+  f['Skirt · '+(b.length.split(' ')[0])]=1;
+  f[t.visual_weight==='busy'?'Busy top':'Quiet top']=1;
+  const g=Math.abs(t.formality-b.formality);f[g?'Mixed formality':'Same formality']=1;
+  f['Formality · '+(t.formality+b.formality>=7?'dressy':t.formality+b.formality<=4?'casual':'middle')]=1;
+  ['shoes','bag','acc'].forEach(k=>{const x=p[k]!=null&&tags[pad(p[k])];if(x)x.style.forEach(s=>f['Accents · '+s]=1)});
+  return f;
+}
+const dot=f=>Object.keys(f).reduce((s,k)=>s+(T.w[k]||0)*f[k],0);
+const prob=p=>1/(1+Math.exp(-dot(feats(p))));
+function learn(p,y){const f=feats(p),e=y-prob(p);for(const k in f)T.w[k]=(T.w[k]||0)*.98+.6*e*f[k];T.seen[pid(p)]=y;saveT()}
+const nSeen=()=>Object.keys(T.seen).length;
+function queue(){
+  const left=pairs.filter(p=>!(pid(p) in T.seen)&&live(items[p.top])&&live(items[p.bottom]));
+  const n=nSeen();
+  if(n<4)return left;                                // curated looks first
+  left.sort((a,b)=>prob(b)-prob(a));
+  if(n%3===2){left.sort((a,b)=>Math.abs(prob(a)-.5)-Math.abs(prob(b)-.5))} // every third card: most uncertain, to keep learning
+  return left.sort((a,b)=>(b.batch||1)-(a.batch||1));   // newest batch first (stable sort keeps the order above)
+}
+const shopName=i=>(items[i]?.shop||'').replace(/(旗舰店|女装品牌店|女装|官方|店)$/,'');
+function card(p,under){
+  const ex=['shoes','bag','acc'].map(k=>p[k]).filter(i=>i!=null&&live(items[i]));
+  const sc=nSeen()>=3?`<span class="score">${Math.round(prob(p)*100)}% your style</span>`:'';
+  return `<article class="oc${under?' under':''}" data-id="${pid(p)}">
+    <div class="main ${p.local?'':'ai'}">${p.local?`<div style="display:grid;height:100%;grid-template-rows:1fr 1fr">${[p.top,p.bottom].map(i=>`<div style="min-height:0">${pic(items[i])}</div>`).join('')}</div>`:`<img src="${shot(p)}" alt="Outfit: ${esc(L(items[p.top]?.c))} with ${esc(L(items[p.bottom]?.c))}">`}
+      ${(p.batch||1)>1?`<span class="tagb">Batch ${p.batch} · ${p.explore?'Exploring':'Picked for you'}</span>`:''}
+      <span class="stamp y">LIKE</span><span class="stamp n">PASS</span>${sc}
+      ${p.title?`<div class="cap"><h3>${esc(p.title)}</h3></div>`:''}</div>
+    <div class="side${ex.length?' has-x':''}">${[p.top,p.bottom].map(i=>`<button class="pc" type="button" data-i="${i}"><img src="${p.local?esc(items[i]?.img):crop(i)}" alt="" onerror="this.onerror=null;this.src='${esc(items[i]?.img||'')}'"><div><b>${esc(shopName(i))}</b></div></button>`).join('')}
+    ${ex.length?`<div class="xs">${ex.map(i=>`<button class="pc" type="button" data-i="${i}" title="${esc(L(items[i]?.c))}"><img src="${esc(items[i]?.img||'')}" alt="${esc(L(items[i]?.c))}"></button>`).join('')}</div>`:''}</div></article>`;
+}
+let q=[];
+function renderLooks(){
+  q=queue();
+  $('deck').innerHTML=q.length?card(q[1]||q[0],true).repeat(q[1]?1:0)+card(q[0]):
+    `<div class="done"><p>${job?.state==='running'?esc(job.msg||'Generating new looks…'):nSeen()<5?'You’ve rated every outfit.':'You’ve rated every outfit. New looks will appear here.'}</p></div>`;
+  $('yes').disabled=$('no').disabled=!q.length;
+  renderTaste();
+  if(location.hash==='#looks')$('count').innerHTML=`<b>${q.length}</b> to rate · <b>${nSeen()}</b> rated`;
+  maybeAuto();
+}
+// auto-generate the next batch when two or fewer cards are left (once per deck state, so a failure doesn't loop)
+let autoAt=-1;
+function maybeAuto(){
+  if(!items.length||nSeen()<5||q.length>2||job?.state==='running'||autoAt===looks.length)return;
+  autoAt=looks.length;generate();
+}
+function renderTaste(){
+  const liked=Object.keys(T.seen).filter(k=>T.seen[k]===1);
+  $('taste').innerHTML=nSeen()<2?'':
+   `<h2>Liked · ${liked.length}</h2><div class="liked">${liked.map(k=>{const p=pairs.find(p=>pid(p)===k)||{top:+k.split('_')[0],bottom:+k.split('_')[1]};return `<button type="button" data-look="${esc(k)}" aria-label="Enlarge ${esc(p.title||'look')}"><img src="${shot(p)}" alt="" loading="lazy"></button>`}).join('')}</div>
+    ${profile()}
+    <button type="button" class="reset" id="reset">Reset my ratings</button>`;
+}
+function profile(){
+  const n=nSeen(),need=5;
+  const st=job?.state==='running'?`<p class="prog">${esc(job.msg||'Working…')}</p>`:job?.state==='error'?`<p class="prog err">${esc(job.msg)}</p>`:'';
+  const hint=n<need?`<p class="prog">After ${need} ratings, new looks are generated automatically when the deck runs low.</p>`:'';
+  return st||hint?`<section class="prof">${st||hint}</section>`:'';
+}
+async function poll(){
+  if(STATIC)return;
+  try{job=await fetch('api/status').then(r=>r.json())}catch(e){job={state:'error',msg:'Start the page with server.py to generate batches.'}}
+  if(job.state==='done'&&job.batch&&!looks.some(l=>l.batch===job.batch)){await loadLooks()}
+  else if(!q.length)renderLooks();
+  renderTaste();
+  if(job.state==='running')setTimeout(poll,3000);
+}
+async function generate(){
+  if(publicMode){if(closetMode==='personal')buildLocalLooks();renderLooks();return}
+  const r=await fetch('api/next',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({w:T.w,seen:T.seen,gone:[...gone],n:6})}).catch(()=>null);
+  if(!r||!r.ok){job={state:'error',msg:r?.status===409?'A batch is already running.':'Batch generation needs the local server: python3 wardrobe/server.py'};renderTaste();return}
+  job={state:'running',msg:'Generating new looks…'};renderTaste();if(!q.length)renderLooks();setTimeout(poll,1500);
+}
+async function loadLooks(){
+  const [l,st]=await Promise.all([fetch('looks.json',{cache:'no-store'}).then(r=>r.json()),fetch('style.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]);
+  looks=pairs=l;style=st;renderLooks();
+}
+function swipe(y){
+  const c=$('deck').querySelector('.oc:not(.under)');if(!c||!q.length)return;
+  const p=q[0];learn(p,y);
+  c.style.transform=`translateX(${y?120:-120}%) rotate(${y?14:-14}deg)`;c.style.opacity=0;
+  setTimeout(renderLooks,300);
+}
+$('yes').addEventListener('click',()=>swipe(1));$('no').addEventListener('click',()=>swipe(0));
+addEventListener('keydown',e=>{if(location.hash!=='#looks'||$('dlg').open||$('lookDlg').open||$('uploadDialog').open)return;if(e.key==='ArrowRight')swipe(1);if(e.key==='ArrowLeft')swipe(0)});
+function openLook(k){
+  const p=pairs.find(p=>pid(p)===k);if(!p)return;
+  const ids=[p.top,p.bottom,p.shoes,p.bag,p.acc].filter(i=>i!=null&&items[i]);
+  $('lookBody').innerHTML=`<img src="${shot(p)}" alt="Outfit photo"><div class="info">
+    <button class="x" type="button" id="lookX" aria-label="Close">×</button>
+    ${p.title?`<h2>${esc(p.title)}</h2>`:'<h2>Look</h2>'}${p.why?`<p>${esc(p.why)}</p>`:''}
+    <div class="pcs">${ids.map(i=>`<button type="button" data-i="${i}" title="${esc(L(items[i].c))}"><img src="${[p.top,p.bottom].includes(i)?crop(i):esc(items[i].img)}" alt="${esc(L(items[i].c))}" onerror="this.onerror=null;this.src='${esc(items[i].img)}'"></button>`).join('')}</div></div>`;
+  $('lookDlg').showModal();
+}
+$('lookDlg').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)return open(+b.dataset.i);if(e.target.id==='lookX'||e.target===$('lookDlg'))$('lookDlg').close()});
+$('taste').addEventListener('click',e=>{const lb=e.target.closest('button[data-look]');if(lb)return openLook(lb.dataset.look);if(e.target.id==='reset'){T={w:{},seen:{}};saveT();renderLooks()}if(e.target.id==='gen')generate()});
+// drag to swipe
+let sx=null,dx=0,moved=false;
+$('deck').addEventListener('pointerdown',e=>{const c=e.target.closest('.oc:not(.under)');if(!c)return;sx=e.clientX;dx=0;moved=false;c.classList.add('drag');c.setPointerCapture(e.pointerId)});
+$('deck').addEventListener('pointermove',e=>{if(sx===null)return;const c=$('deck').querySelector('.oc.drag');dx=e.clientX-sx;if(Math.abs(dx)>6)moved=true;
+  c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;
+  c.querySelector('.stamp.y').style.opacity=Math.max(0,dx/120);c.querySelector('.stamp.n').style.opacity=Math.max(0,-dx/120)});
+$('deck').addEventListener('pointerup',e=>{if(sx===null)return;const c=$('deck').querySelector('.oc.drag');sx=null;c.classList.remove('drag');
+  if(Math.abs(dx)>110)swipe(dx>0?1:0);
+  else{c.style.transform='';c.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0);
+    if(!moved){const el=document.elementFromPoint(e.clientX,e.clientY);const b=e.target.closest('.pc')||el?.closest('.pc');if(b)open(+b.dataset.i);else if(el?.closest('.main')&&q[0])openLook(pid(q[0]))}}});
+$('deck').addEventListener('pointercancel',()=>{if(sx===null)return;const c=$('deck').querySelector('.oc.drag');sx=null;if(c){c.classList.remove('drag');c.style.transform='';c.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0)}});
+// trackpad two-finger swipe: the card follows the fingers; let go past the threshold to like or pass
+let wx=0,wt=null,wlock=false;
+function tilt(c,d){c.style.transform=`translateX(${d}px) rotate(${d/18}deg)`;c.querySelector('.stamp.y').style.opacity=Math.max(0,d/120);c.querySelector('.stamp.n').style.opacity=Math.max(0,-d/120)}
+$('deck').addEventListener('wheel',e=>{
+  if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;            // vertical scroll stays scroll
+  e.preventDefault();
+  clearTimeout(wt);
+  if(wlock){wt=setTimeout(()=>wlock=false,250);return}           // ignore momentum after a swipe
+  const c=$('deck').querySelector('.oc:not(.under)');if(!c)return;
+  wx-=e.deltaX;c.classList.add('drag');tilt(c,wx);
+  if(Math.abs(wx)>140){const y=wx>0?1:0;wx=0;wlock=true;c.classList.remove('drag');swipe(y);wt=setTimeout(()=>wlock=false,250);return}
+  wt=setTimeout(()=>{wx=0;c.classList.remove('drag');tilt(c,0)},180);
+},{passive:false});
+function route(keep){
+  const lk=location.hash==='#looks';
+  $('closetView').hidden=lk;$('looksView').hidden=!lk;
+  $('vC').setAttribute('aria-current',lk?'false':'page');$('vL').setAttribute('aria-current',lk?'page':'false');
+  if(!keep)scrollTo(0,0);
+  if(lk)$('count').innerHTML=`<b>${q.length}</b> to rate · <b>${nSeen()}</b> rated`;else if(items.length)render();
+}
+addEventListener('hashchange',route);
+
+// Public closets are isolated by browser, persisted with IndexedDB (including photos).
+const dbReady=new Promise((resolve,reject)=>{const r=indexedDB.open('fitme-closet',1);r.onupgradeneeded=()=>r.result.createObjectStore('state');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+async function stored(value){const db=await dbReady;return new Promise((resolve,reject)=>{const tx=db.transaction('state',value?'readwrite':'readonly');const r=value?tx.objectStore('state').put(value,'closet'):tx.objectStore('state').get('closet');tx.oncomplete=()=>resolve(r.result);tx.onerror=()=>reject(tx.error)})}
+function buildLocalLooks(){
+  const tops=items.map((i,k)=>i.c==='上装'?k:-1).filter(k=>k>=0),bots=items.map((i,k)=>i.c==='下装'?k:-1).filter(k=>k>=0);
+  pairs=[];for(const top of tops)for(const bottom of bots){if(pairs.length>=2000)break;pairs.push({top,bottom,local:true,title:'From your closet',why:'Ranked using basic item-name tags and your Like / Pass feedback.'})}looks=pairs;
+}
+function basicTags(i){const n=i.n+' '+i.s;return {style:[/休闲|T恤|运动/.test(n)?'casual':/西装|通勤|衬衫/.test(n)?'office':'minimal'],family:/黑|深/.test(n)?'dark':/白|米/.test(n)?'light':/红|黄|棕/.test(n)?'warm':'neutral',length:/短/.test(n)?'mini':/长/.test(n)?'full':'midi',visual_weight:/印花|碎花|条纹/.test(n)?'busy':'quiet',formality:/西装|通勤/.test(n)?4:2}}
+async function addItems(incoming){
+  const base=publicMode?personalItems:items;
+  const merged=[...base],known=new Set(base.map(i=>i.u?i.u+'|'+i.s:i.n+'|'+i.s+'|'+i.img));let added=0;
+  for(const i of incoming){const k=i.u?i.u+'|'+i.s:i.n+'|'+i.s+'|'+i.img;if(known.has(k))continue;known.add(k);merged.push({...i,id:crypto.randomUUID()});added++}
+  await stored(merged);personalItems=merged;if(publicMode){await selectCloset('personal')}else{items=merged;items.forEach((i,k)=>tags[pad(k)]=basicTags(i));buildLocalLooks();refresh()}return added;
+}
+async function selectCloset(mode){
+  closetMode=mode;localStorage.setItem('fitme:closetMode',mode);cat='all';
+  TK='wardrobe-taste:'+mode;T={w:{},seen:{}};
+  try{T=Object.assign(T,JSON.parse(localStorage.getItem(TK)||'{}'))}catch(e){}
+  gone=new Set();try{gone=new Set(JSON.parse(localStorage.getItem('wardrobe-deleted:'+mode)||'[]'))}catch(e){}
+  if(mode==='sample'){items=sample.items;looks=pairs=sample.looks;tags=sample.tags;style=null}
+  else{items=personalItems;tags={};items.forEach((i,k)=>tags[pad(k)]=basicTags(i));style=null;buildLocalLooks()}
+  $('sampleMode').setAttribute('aria-pressed',mode==='sample');$('personalMode').setAttribute('aria-pressed',mode==='personal');
+  refresh();route(true);
+}
+$('sampleMode').onclick=()=>selectCloset('sample');$('personalMode').onclick=()=>selectCloset('personal');
+let previewURL=null;
+const emptyCamera=$('cameraFrame').innerHTML;
+function photoOptions(show){$('photoOptions').classList.toggle('open',show);$('cameraFrame').setAttribute('aria-expanded',String(show));if(!show&&$('photoPick').contains(document.activeElement))document.activeElement.blur()}
+function clearPreview(){photoOptions(false);if(previewURL)URL.revokeObjectURL(previewURL);previewURL=null;$('cameraFrame').innerHTML=emptyCamera}
+$('openUpload').onclick=()=>{$('uploadDialog').showModal()};
+$('closeUpload').onclick=()=>$('uploadDialog').close();
+$('uploadDialog').addEventListener('click',e=>{if(e.target===$('uploadDialog')){const r=$('uploadDialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('uploadDialog').close()}});
+$('cameraFrame').onclick=()=>photoOptions(!$('photoOptions').classList.contains('open'));
+$('takePhoto').onclick=()=>{photoOptions(false);$('camera').click()};
+document.addEventListener('pointerdown',e=>{if(!$('photoPick').contains(e.target))photoOptions(false)});
+$('photoPick').addEventListener('keydown',e=>{if(e.key==='Escape'&&$('photoOptions').classList.contains('open')){e.stopPropagation();e.preventDefault();photoOptions(false);$('cameraFrame').focus()}});
+$('uploadDialog').addEventListener('close',()=>photoOptions(false));
+$('choosePhoto').onclick=()=>{photoOptions(false);$('photo').click()};
+$('chooseExcel').onclick=()=>$('excel').click();
+for(const id of ['camera','photo'])$(id).onchange=e=>{const file=e.target.files[0];if(!file)return;clearPreview();$(id==='camera'?'photo':'camera').value='';if(!file.type.startsWith('image/')){$('importStatus').textContent='Please choose an image file.';e.target.value='';return}previewURL=URL.createObjectURL(file);const image=document.createElement('img');image.src=previewURL;image.alt='Selected item photo';$('cameraFrame').replaceChildren(image);$('importStatus').textContent=''};
+$('excel').onchange=async e=>{const file=e.target.files[0];if(!file)return;const status=$('importStatus');status.textContent='Importing…';try{if(file.size>10000000)throw Error('Please choose a file smaller than 10 MB.');const r=await fetch('api/import',{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:file});const data=await r.json();if(!r.ok)throw Error(data.message);const n=await addItems(data.items);status.textContent=`Added ${n} items. Skipped ${data.skipped} empty, refunded, or cancelled records. Duplicate items were merged.`}catch(err){status.textContent=err.message}finally{e.target.value=''}};
+$('photoForm').onsubmit=async e=>{e.preventDefault();const status=$('importStatus');try{const file=$('photo').files[0]||$('camera').files[0];if(!file)throw Error('Take a photo or choose an image first.');if(file.size>20000000)throw Error('Please choose a photo smaller than 20 MB.');const bitmap=await createImageBitmap(file);const canvas=document.createElement('canvas'),scale=Math.min(1,1200/Math.max(bitmap.width,bitmap.height));canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();await addItems([{n:$('photoName').value.trim(),c:$('photoCat').value,img:canvas.toDataURL('image/jpeg',.8),s:'',shop:'My photos',p:'0',q:'1',u:'',d:new Date().toISOString().slice(0,10)}]);e.target.reset();clearPreview();status.textContent='Photo added to your closet.'}catch(err){status.textContent=err.message}};
+if(STATIC)$('importCard').hidden=true;   // Excel import needs the server
+Promise.all(STATIC?[[],[],{},null,{public:true}]:[fetch('data.json').then(r=>r.json()),fetch('looks.json').then(r=>r.json()).catch(()=>[]),fetch('tags.json').then(r=>r.json()).catch(()=>({})),fetch('style.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('api/status').then(r=>r.json()).catch(()=>({}))])
+.then(async([d,l,t,st,status])=>{publicMode=!!status.public;if(publicMode){const r=await fetch(STATIC?'sample.json':'api/sample');if(!r.ok)throw Error('Sample unavailable');sample=await r.json();personalItems=await stored()||[];$('closetModes').hidden=false;await selectCloset(localStorage.getItem('fitme:closetMode')==='personal'?'personal':'sample')}else{items=d;looks=pairs=l;tags=t;style=st;refresh();route()}})
+.catch(()=>{$('grid').innerHTML='<p class="empty">Could not load your closet. Please allow this site to store data in your browser.</p>'});
+}
+
+// ---- today's weather (server.py /api/weather → Open-Meteo); location stays in this browser ----
+{
+const WK='wardrobe-weather-loc';
+let loc=null;try{loc=JSON.parse(localStorage.getItem(WK)||'null')}catch(e){}
+const g=id=>document.getElementById(id), e2=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r0=n=>Math.round(n);
+window.todayWeather=null;   // other code (e.g. outfit picking) can read this
+const WMO={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Freezing fog',51:'Light drizzle',53:'Drizzle',55:'Heavy drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Rain showers',81:'Rain showers',82:'Violent rain showers',85:'Snow showers',86:'Snow showers',95:'Thunderstorm',96:'Thunderstorm with hail',99:'Thunderstorm with hail'};
+async function directWeather(l){   // same shape as server.py's /api/weather
+  let lat=l.lat,lon=l.lon,place='';
+  if(l.city){const g=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&format=json&name='+encodeURIComponent(l.city)).then(r=>r.json());
+    if(!g.results?.length)throw Error('City not found: '+l.city);({latitude:lat,longitude:lon}=g.results[0]);place=[g.results[0].name,g.results[0].country].filter(Boolean).join(', ')}
+  const d=await fetch('https://api.open-meteo.com/v1/forecast?'+new URLSearchParams({latitude:lat,longitude:lon,timezone:'auto',forecast_days:1,current:'temperature_2m,apparent_temperature,weather_code',daily:'temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code'})).then(r=>{if(!r.ok)throw Error('Weather unavailable');return r.json()});
+  const c=d.current,dl=d.daily;
+  return {place,date:dl.time[0],temp:c.temperature_2m,feels_like:c.apparent_temperature,high:dl.temperature_2m_max[0],low:dl.temperature_2m_min[0],code:dl.weather_code[0],summary:WMO[dl.weather_code[0]]||'Unknown',now:WMO[c.weather_code]||'Unknown',rain_chance:dl.precipitation_probability_max[0],units:'metric'};
+}
+async function loadWeather(){
+  if(!loc){g('wx').innerHTML='<button type="button" id="wxSet">Set weather location</button>';return}
+  g('wx').textContent='Loading weather…';
+  try{
+    const qs=loc.city?`city=${encodeURIComponent(loc.city)}`:`lat=${loc.lat}&lon=${loc.lon}`;
+    const w=document.querySelector('meta[name=fitme-static]')?await directWeather(loc):await fetch('api/weather?'+qs).then(async r=>{const j=await r.json();if(!r.ok)throw Error(j.msg||'Weather unavailable');return j});
+    window.todayWeather=w;
+    g('wx').innerHTML=`<b>${r0(w.temp)}°</b> ${e2(w.now)} · ${r0(w.low)}–${r0(w.high)}°${w.rain_chance!=null?` · rain ${w.rain_chance}%`:''}${w.place?` · ${e2(w.place)}`:''} <button type="button" id="wxSet">Change</button>`;
+  }catch(err){g('wx').innerHTML=`${e2(err.message)} <button type="button" id="wxSet">Change</button>`}
+}
+g('wx').addEventListener('click',e=>{if(e.target.id==='wxSet'){g('wxMsg').textContent='';g('wxCity').value=loc?.city||'';g('wxDlg').showModal()}});
+g('wxCancel').onclick=()=>g('wxDlg').close();
+g('wxHere').onclick=()=>{
+  if(!navigator.geolocation){g('wxMsg').textContent='Location is not available in this browser.';return}
+  g('wxMsg').textContent='Finding your location…';
+  navigator.geolocation.getCurrentPosition(p=>{loc={lat:+p.coords.latitude.toFixed(2),lon:+p.coords.longitude.toFixed(2)};localStorage.setItem(WK,JSON.stringify(loc));g('wxDlg').close();loadWeather()},
+    err=>{g('wxMsg').textContent='Could not get your location. Type a city instead.'},{timeout:10000,maximumAge:3600000});
+};
+g('wxForm').onsubmit=e=>{e.preventDefault();const c=g('wxCity').value.trim();if(!c){g('wxMsg').textContent='Type a city, or use your current location.';return}
+  loc={city:c};localStorage.setItem(WK,JSON.stringify(loc));g('wxDlg').close();loadWeather()};
+loadWeather();setInterval(loadWeather,30*60*1000);
+}
+</script>
+</body>
+</html>
