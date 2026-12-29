@@ -96,13 +96,6 @@
     }
     .straight-meter b { display: block; font-size: 54px; font-weight: 800; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
 
-    /* ───────── marquee ───────── */
-    .marquee { background: var(--ink); color: var(--bg); overflow: hidden; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
-    .marquee-track { display: flex; width: max-content; animation: marquee 28s linear infinite; }
-    .marquee span { font-family: var(--mono); font-weight: 700; font-size: 14px; letter-spacing: .2em; text-transform: uppercase; padding: 18px 0; white-space: nowrap; }
-    .marquee i { font-style: normal; margin: 0 26px; opacity: .45; }
-    @keyframes marquee { to { transform: translateX(-50%); } }
-
     /* ───────── section heads ───────── */
     section { position: relative; }
     .sec { padding: 120px 0; }
@@ -121,128 +114,12 @@
       content: ""; position: absolute; right: -3px; top: 150px; width: 3px; height: 70px; background: #1a1a1a; border-radius: 0 3px 3px 0;
     }
     .screen { width: 100%; height: 100%; border-radius: 42px; background: #fff; overflow: hidden; position: relative; }
-    .island { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 92px; height: 27px; background: #000; border-radius: 20px; z-index: 20; }
-    .status { position: absolute; top: 14px; left: 30px; right: 26px; display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; z-index: 19; }
-    .status .icons { display: flex; gap: 5px; align-items: center; }
-    .status .bat { width: 22px; height: 11px; border: 1.2px solid currentColor; border-radius: 3px; position: relative; }
-    .status .bat::after { content: ""; position: absolute; inset: 1.5px 3px 1.5px 1.5px; background: currentColor; border-radius: 1px; }
-
-    /* screen states */
-    .view { position: absolute; inset: 0; opacity: 0; transform: scale(.97); transition: opacity .5s var(--ease), transform .5s var(--ease); pointer-events: none; }
-    .view.on { opacity: 1; transform: none; }
-
-    /* — today view — */
-    .v-today { padding: 54px 16px 0; font-size: 11px; }
-    .v-today h4 { font-size: 24px; font-weight: 800; margin: 0; letter-spacing: -.02em; }
-    .v-today .date { color: var(--muted); font-size: 11px; }
-    .v-today .plan { font-weight: 700; font-size: 13px; margin-top: 14px; }
-    .v-today .big { display: flex; align-items: baseline; gap: 5px; margin-top: 4px; font-size: 12px; }
-    .v-today .big b { font-size: 34px; letter-spacing: -.03em; }
-    .v-today .btns { display: grid; grid-template-columns: 1fr 86px; gap: 6px; margin: 12px 0 14px; }
-    .v-today .btns div { height: 36px; border-radius: 8px; display: grid; place-items: center; font-weight: 700; font-size: 12px; }
-    .v-today .btns .s { background: #000; color: #fff; }
-    .v-today .btns .c { background: #ececec; }
-    .v-today .pl { color: var(--muted); font-weight: 600; font-size: 10px; margin-bottom: 4px; }
-    .row { display: grid; grid-template-columns: 12px 34px 1fr auto; gap: 9px; align-items: center; padding: 7px 0; border-bottom: .5px solid #e7e7e7; }
-    .row:last-child { border-bottom: 0; }
-    .row .n { color: var(--muted); font-weight: 600; }
-    .row .t { font-weight: 700; font-size: 11.5px; line-height: 1.2; }
-    .row .d { color: var(--muted); font-size: 9.5px; }
-    .row .x { text-align: right; font-weight: 700; font-size: 12px; }
-    .row .x small { display: block; color: var(--muted); font-weight: 500; font-size: 9px; }
-    .thumb { width: 34px; height: 45px; border-radius: 5px; background: #efefef; display: grid; place-items: center; overflow: hidden; }
-    .thumb svg { width: 30px; height: 30px; }
-    .tabbar {
-      position: absolute; bottom: 14px; left: 34px; right: 34px; height: 50px; border-radius: 26px;
-      background: rgba(255,255,255,.9); box-shadow: 0 6px 24px rgba(0,0,0,.12), 0 0 0 .5px rgba(0,0,0,.08);
-      display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; text-align: center; font-size: 9px; font-weight: 600;
-    }
-    .tabbar div { display: grid; justify-items: center; gap: 2px; padding: 6px 0; border-radius: 22px; margin: 0 4px; }
-    .tabbar .sel { background: #ececec; }
-    .tabbar svg { width: 16px; height: 16px; }
-
-    /* — play view — */
-    .v-play { background: #111; color: #fff; }
-    .v-play .stage { position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 35%, #3a3a3a 0%, #121212 70%); }
-    .v-play .stage svg.figure { position: absolute; left: 50%; top: 46%; width: 230px; transform: translate(-50%, -50%); }
-    .segs { position: absolute; top: 48px; left: 12px; right: 12px; display: flex; gap: 3px; z-index: 5; }
-    .segs span { flex: 1; height: 2.5px; border-radius: 2px; background: rgba(255,255,255,.3); overflow: hidden; }
-    .segs span i { display: block; height: 100%; width: 0; background: #fff; }
-    .segs span.full i { width: 100%; }
-    .view.on .segs span.live i { animation: fill 6s linear infinite; }
-    @keyframes fill { from { width: 0; } to { width: 100%; } }
-    .v-play .count { position: absolute; top: 60px; left: 14px; font-size: 11px; font-weight: 700; z-index: 5; }
-    .v-play .close { position: absolute; top: 56px; right: 14px; font-size: 15px; z-index: 5; }
-    .v-play .cap { position: absolute; left: 16px; bottom: 30px; right: 70px; z-index: 5; }
-    .chip { display: inline-block; border: 1px solid rgba(255,255,255,.6); border-radius: 20px; padding: 2px 8px; font-size: 9px; font-weight: 700; }
-    .v-play .cap h5 { font-size: 19px; margin: 6px 0 3px; font-weight: 800; letter-spacing: -.01em; }
-    .v-play .cap p { margin: 0; font-size: 10.5px; opacity: .85; }
-    .side { position: absolute; right: 10px; bottom: 30px; display: grid; gap: 14px; text-align: center; font-size: 8.5px; font-weight: 600; z-index: 5; }
-    .side svg { width: 18px; height: 18px; display: block; margin: 0 auto 2px; }
-    .shade { position: absolute; left: 0; right: 0; bottom: 0; height: 45%; background: linear-gradient(transparent, rgba(0,0,0,.75)); z-index: 2; }
-
-    /* — rest view — */
-    .v-rest { background: #0d0d0d; color: #fff; display: grid; place-items: center; text-align: center; }
-    .v-rest .inner { display: grid; justify-items: center; gap: 8px; }
-    .v-rest .r { font-size: 12px; opacity: .65; }
-    .v-rest .num { font-size: 96px; font-weight: 800; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
-    .v-rest .upnext { font-size: 10px; font-weight: 700; opacity: .55; margin-top: 8px; }
-    .v-rest .card { width: 74px; height: 98px; border-radius: 8px; background: #2a2a2a; display: grid; place-items: center; }
-    .v-rest .card svg { width: 60px; }
-    .v-rest h6 { margin: 4px 0 0; font-size: 15px; }
-    .v-rest .x { background: #fff; color: #000; border-radius: 20px; padding: 1px 8px; font-size: 10px; font-weight: 800; }
-    .v-rest .go { margin-top: 10px; border: 1px solid rgba(255,255,255,.6); border-radius: 20px; padding: 6px 14px; font-size: 11px; font-weight: 700; }
-
-    /* — done view — */
-    .v-done { background: #000; color: #fff; display: grid; place-items: center; text-align: center; }
-    .v-done .ok { width: 74px; height: 74px; border-radius: 50%; background: #fff; display: grid; place-items: center; margin: 0 auto 14px; transform: scale(.4); opacity: 0; }
-    .v-done.on .ok { animation: pop .6s var(--ease) .15s forwards; }
-    @keyframes pop { to { transform: scale(1); opacity: 1; } }
-    .v-done .ok svg { width: 34px; }
-    .v-done h6 { font-size: 22px; margin: 0 0 6px; font-weight: 800; }
-    .v-done p { margin: 0 0 4px; font-size: 12px; opacity: .7; }
-    .v-done .b { margin-top: 18px; background: #fff; color: #000; border-radius: 30px; padding: 11px 56px; font-weight: 700; font-size: 13px; display: inline-block; }
-
-    /* ───────── story (sticky phone) ───────── */
-    .story { display: grid; grid-template-columns: 1fr 360px; gap: 64px; }
-    .steps { display: grid; gap: 0; }
-    .step { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; padding: 40px 0; opacity: .22; transition: opacity .5s var(--ease); }
-    .step.active { opacity: 1; }
-    .step .k { font-family: var(--mono); font-size: 12px; letter-spacing: .2em; margin-bottom: 18px; display: flex; gap: 12px; align-items: center; }
-    .step .k::after { content: ""; flex: 0 0 60px; height: 1px; background: var(--ink); }
-    .step h3 { font-size: clamp(32px, 3.6vw, 50px); letter-spacing: -.035em; line-height: 1.02; margin: 0 0 18px; font-weight: 800; }
-    .step p { font-size: 18px; color: #333; max-width: 470px; margin: 0; }
-    .step .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-    .pill { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; border: 1px solid var(--ink); padding: 6px 10px; }
-    .sticky { position: sticky; top: calc(50vh - 310px); height: 620px; align-self: start; display: flex; justify-content: center; }
-    .phone-dots { position: absolute; left: -36px; top: 50%; transform: translateY(-50%); display: grid; gap: 10px; }
-    .phone-dots span { width: 6px; height: 6px; border-radius: 50%; background: #d4d4d4; transition: background .3s, transform .3s; }
-    .phone-dots span.on { background: var(--ink); transform: scale(1.4); }
-
-    /* ───────── tracklist (combo) ───────── */
-    .inverse { background: var(--ink); color: var(--bg); }
-    .inverse .sec-head .num { border-color: var(--bg); }
-    .inverse h2 .muted { color: #555; }
-    .tracklist { border-top: 1px solid #333; }
-    .track {
-      display: grid; grid-template-columns: 70px 1fr 120px 120px 110px; align-items: center; gap: 16px;
-      padding: 26px 0; border-bottom: 1px solid #333; position: relative; cursor: default;
-      transition: padding .3s var(--ease);
-    }
-    .track::before { content: ""; position: absolute; inset: 0; background: #fff; transform: scaleY(0); transform-origin: bottom; transition: transform .35s var(--ease); z-index: 0; }
-    .track > * { position: relative; z-index: 1; transition: color .35s; }
-    .track:hover::before { transform: scaleY(1); }
-    .track:hover > * { color: #000; }
-    .track:hover { padding-left: 18px; padding-right: 18px; }
-    .track .no { font-family: var(--mono); font-size: 13px; letter-spacing: .1em; color: #888; }
-    .track .name { font-size: clamp(22px, 2.6vw, 34px); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
-    .track .name small { display: block; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #888; margin-top: 6px; }
-    .track .rounds { font-size: 30px; font-weight: 800; letter-spacing: -.03em; }
-    .track .per, .track .time { font-family: var(--mono); font-size: 13px; color: #aaa; }
-    .track .time { text-align: right; font-size: 18px; color: #fff; }
-    .total { display: flex; justify-content: space-between; align-items: baseline; padding: 30px 0 0; }
-    .total b { font-size: clamp(48px, 7vw, 96px); letter-spacing: -.05em; font-weight: 800; line-height: 1; }
-    .combo-note { font-family: var(--mono); font-size: 12px; color: #888; margin-top: 26px; max-width: 640px; line-height: 1.7; }
+    /* ───────── demo video ───────── */
+    .demo { padding: 100px 0 40px; }
+    .demo-grid { display: grid; grid-template-columns: 1fr 340px; gap: 64px; align-items: center; }
+    .demo .phone { margin: 0 auto; }
+    .demo video { width: 100%; height: 100%; object-fit: cover; display: block; background: #fff; }
+    .demo .caption { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 22px; }
 
     /* ───────── bento ───────── */
     .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
@@ -259,7 +136,6 @@
     .t-plat { grid-column: span 2; }
     .t-local { grid-column: span 2; background: var(--soft); border-color: var(--soft); }
     .t-local .lock small { display: block; font-size: 15px; font-weight: 500; letter-spacing: 0; color: #444; margin-top: 10px; line-height: 1.4; }
-    .t-hands { grid-column: span 2; }
 
     .circles { display: flex; gap: 14px; margin-bottom: 14px; }
     .circles div { display: grid; justify-items: center; gap: 6px; font-size: 11px; }
@@ -342,8 +218,6 @@
     .testflight .tf-status .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); animation: pulse 1.6s infinite; }
     .testflight p { margin: 12px 0 0; color: #444; font-size: 15px; max-width: 420px; }
     code { display: block; margin-top: 10px; font-family: var(--mono); font-size: 12px; background: #fff; padding: 9px 11px; border: 1px solid #d0d0d0; word-break: break-all; }
-    .card.note { background: var(--soft); border-color: var(--soft); grid-column: span 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; font-size: 14px; color: #444; }
-    .card.note b { display: block; color: var(--ink); margin-bottom: 6px; font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
 
     /* ───────── footer ───────── */
     footer { padding: 0 0 40px; }
@@ -361,19 +235,11 @@
       .hero-grid { grid-template-columns: 1fr; }
       .hero-art { height: 460px; }
       #spine { height: 460px; }
-      .story { grid-template-columns: 1fr; }
-      .sticky { display: none; }
-      .step { min-height: auto; opacity: 1; padding: 30px 0; }
-      .step .inline-phone { display: flex; justify-content: center; margin-top: 30px; }
+      .demo-grid { grid-template-columns: 1fr; gap: 40px; }
+      .demo { padding-top: 70px; }
       .sec-head { grid-template-columns: 1fr; }
       .bento > * { grid-column: span 6 !important; }
       .install { grid-template-columns: 1fr; }
-      .card.note { grid-column: span 1; grid-template-columns: 1fr; }
-      .track { grid-template-columns: 44px 1fr 70px; }
-      .track .per { display: none; }
-      .track .time { grid-column: 3; }
-      .track .rounds { grid-column: 3; grid-row: 1; text-align: right; font-size: 24px; }
-      .track .time { grid-row: 2; font-size: 13px; color: #aaa; }
       .navlinks a { display: none; }
       .badge-more { display: none; }
       .spine-caption { display: none; }
@@ -381,7 +247,6 @@
       .hero { padding-top: 44px; }
       .sec { padding: 80px 0; }
     }
-    @media (min-width: 961px) { .step .inline-phone { display: none; } }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
       h1 .line > span { transform: none; }
@@ -424,8 +289,7 @@
       SPINE CARE
     </a>
     <div class="navlinks">
-      <a href="#how">How it works</a>
-      <a href="#combo">The combo</a>
+      <a href="#demo">Demo</a>
       <a href="#measure">Measure</a>
       <a href="#features">Features</a>
       <a href="#install">Install</a>
@@ -446,7 +310,7 @@
       <div class="cta-row">
         <!-- 公开版还没做：现在的版本里打包了别人的视频，不能公开发。发布后把 href 换成 DMG 下载地址，去掉 .soon。 -->
         <a class="btn primary" href="#install" aria-disabled="true">Download for Mac <span class="soon">Soon</span></a>
-        <a class="btn ghost" href="#how">See how it works ↓</a>
+        <a class="btn ghost" href="#demo">Watch the demo ↓</a>
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
@@ -458,141 +322,18 @@
   </div>
 </header>
 
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>Plays itself<i>✦</i>Loops each video<i>✦</i>Scoliosis combo<i>✦</i>Logs every day<i>✦</i>Voice-guided back photos<i>✦</i>X-ray angle<i>✦</i>Bend test<i>✦</i>iCloud Drive sync<i>✦</i>No account<i>✦</i></span>
-    <span>Plays itself<i>✦</i>Loops each video<i>✦</i>Scoliosis combo<i>✦</i>Logs every day<i>✦</i>Voice-guided back photos<i>✦</i>X-ray angle<i>✦</i>Bend test<i>✦</i>iCloud Drive sync<i>✦</i>No account<i>✦</i></span>
-  </div>
-</div>
-
-<!-- ───────── How it works ───────── -->
-<section class="sec" id="how">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="num">01 — How it works</div>
-      <h2>Press start once.<br><span class="muted">Then put the phone down.</span></h2>
+<!-- ───────── Demo ───────── -->
+<section class="demo" id="demo">
+  <div class="wrap demo-grid">
+    <div class="rv">
+      <h2>See it run.<br><span class="muted">36 seconds, real app.</span></h2>
+      <div class="caption">Posture · Library · Today · Player · Calendar</div>
     </div>
-
-    <div class="story">
-      <div class="steps">
-        <article class="step" data-screen="today">
-          <div class="k">STEP 01</div>
-          <h3>Today's combo is ready.</h3>
-          <div class="pills"><span class="pill">4 videos</span><span class="pill">~11 min</span><span class="pill">One tap</span></div>
-          <div class="inline-phone"></div>
-        </article>
-        <article class="step" data-screen="play">
-          <div class="k">STEP 02</div>
-          <h3>Each video loops for its rounds.</h3>
-          <div class="pills"><span class="pill">Tap = pause</span><span class="pill">Swipe = skip</span></div>
-          <div class="inline-phone"></div>
-        </article>
-        <article class="step" data-screen="rest">
-          <div class="k">STEP 03</div>
-          <h3>Five seconds to breathe.</h3>
-          <div class="pills"><span class="pill">Countdown</span><span class="pill">Up next</span></div>
-          <div class="inline-phone"></div>
-        </article>
-        <article class="step" data-screen="done">
-          <div class="k">STEP 04</div>
-          <h3>Done. It's on the calendar.</h3>
-          <div class="pills"><span class="pill">Auto-logged</span><span class="pill">Streaks</span></div>
-          <div class="inline-phone"></div>
-        </article>
-      </div>
-
-      <div class="sticky">
-        <div class="phone-dots" id="phoneDots"><span class="on"></span><span></span><span></span><span></span></div>
-        <div class="phone" id="storyPhone">
-          <div class="screen">
-            <div class="island"></div>
-
-            <!-- Today -->
-            <div class="view v-today on" data-view="today">
-              <div class="status" style="color:#000"><span>9:41</span><span class="icons"><span class="bat"></span></span></div>
-              <h4>Today</h4>
-              <div class="date">Monday, December 21</div>
-              <div class="plan">Scoliosis Combo</div>
-              <div class="big"><b>4</b> videos · about 11 min</div>
-              <div class="btns"><div class="s">Start</div><div class="c">Customize</div></div>
-              <div class="pl">Playlist</div>
-              <div class="row"><span class="n">1</span><span class="thumb"><svg><use href="#p-needle"/></svg></span><span><div class="t">Thread the Needle</div><div class="d">Scoliosis · 0:05 per round</div></span><span class="x">×12<small>1:04</small></span></div>
-              <div class="row"><span class="n">2</span><span class="thumb"><svg><use href="#p-pelvis"/></svg></span><span><div class="t">Pelvis Reset</div><div class="d">Scoliosis · 2:26 per round</div></span><span class="x">×2<small>4:53</small></span></div>
-              <div class="row"><span class="n">3</span><span class="thumb"><svg><use href="#p-bend"/></svg></span><span><div class="t">Weighted Side Bend</div><div class="d">Scoliosis · 1:36 per round</div></span><span class="x">×2<small>3:11</small></span></div>
-              <div class="row"><span class="n">4</span><span class="thumb"><svg><use href="#p-lunge"/></svg></span><span><div class="t">Lateral Lunge</div><div class="d">Scoliosis · 0:20 per round</div></span><span class="x">×6<small>1:59</small></span></div>
-              <div class="tabbar">
-                <div><svg><use href="#i-grid"/></svg>Library</div>
-                <div class="sel"><svg><use href="#i-play"/></svg>Today</div>
-                <div><svg><use href="#i-cal"/></svg>Calendar</div>
-              </div>
-            </div>
-
-            <!-- Play -->
-            <div class="view v-play" data-view="play">
-              <div class="stage"><svg class="figure" style="color:#e9e9e9"><use href="#p-pelvis"/></svg></div>
-              <div class="shade"></div>
-              <div class="status" style="color:#fff"><span>9:43</span><span class="icons"><span class="bat"></span></span></div>
-              <div class="segs"><span class="full"><i></i></span><span class="live"><i></i></span><span><i></i></span><span><i></i></span></div>
-              <div class="count">2 / 4</div>
-              <div class="close">✕</div>
-              <div class="cap">
-                <span class="chip">Scoliosis Correction</span>
-                <h5>Pelvis Reset</h5>
-                <p><b>Round 1 / 2</b> · 3 sets in total</p>
-              </div>
-              <div class="side">
-                <div><svg><use href="#i-up"/></svg>Prev</div>
-                <div><svg><use href="#i-pause"/></svg>Pause</div>
-                <div><svg><use href="#i-down"/></svg>Next</div>
-              </div>
-            </div>
-
-            <!-- Rest -->
-            <div class="view v-rest" data-view="rest">
-              <div class="inner">
-                <div class="r">Rest</div>
-                <div class="num" id="restNum">5</div>
-                <div class="upnext">Up next</div>
-                <div class="card"><svg style="color:#ddd"><use href="#p-bend"/></svg></div>
-                <h6>Weighted Side Bend</h6>
-                <span class="x">×2</span>
-                <span class="go">Start now</span>
-              </div>
-            </div>
-
-            <!-- Done -->
-            <div class="view v-done" data-view="done">
-              <div>
-                <div class="ok"><svg style="color:#000"><use href="#i-check"/></svg></div>
-                <h6>Done for today</h6>
-                <p>4 videos · 11 min 12 sec</p>
-                <p style="opacity:.5">Saved to your calendar</p>
-                <span class="b">Done</span>
-              </div>
-            </div>
-          </div>
-        </div>
+    <div class="phone rv">
+      <div class="screen">
+        <video id="demoVideo" src="media/spinecare-demo.mp4" muted loop playsinline preload="metadata" aria-label="Spine Care app walkthrough"></video>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ───────── The combo ───────── -->
-<section class="sec inverse" id="combo">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="num">02 — The combo</div>
-      <h2>Scoliosis Combo.<br><span class="muted">Four tracks, eleven minutes.</span></h2>
-    </div>
-
-    <div class="tracklist rv">
-      <div class="track"><span class="no">01</span><span class="name">Thread the Needle<small>Warm-up · all fours</small></span><span class="per">0:05 / round</span><span class="rounds">×12</span><span class="time">1:04</span></div>
-      <div class="track"><span class="no">02</span><span class="name">Pelvis Reset<small>Pelvis · lying down</small></span><span class="per">2:26 / round</span><span class="rounds">×2</span><span class="time">4:53</span></div>
-      <div class="track"><span class="no">03</span><span class="name">Weighted Side Bend<small>Thoracic / lumbar · one side</small></span><span class="per">1:36 / round</span><span class="rounds">×2</span><span class="time">3:11</span></div>
-      <div class="track"><span class="no">04</span><span class="name">Lateral Lunge Thread-Through<small>Hips · standing</small></span><span class="per">0:20 / round</span><span class="rounds">×6</span><span class="time">1:59</span></div>
-    </div>
-    <div class="total rv"><span class="label">Total, with rests</span><b>≈ 11:12</b></div>
-    <p class="combo-note rv">Home-friendly moves only. Sides and doses stay your therapist's call.</p>
   </div>
 </section>
 
@@ -600,7 +341,7 @@
 <section class="sec" id="measure">
   <div class="wrap">
     <div class="sec-head rv">
-      <div class="num">03 — Measure</div>
+      <div class="num">01 — Measure</div>
       <h2>Train it. Then track it.<br><span class="muted">Same angle, same light, every time.</span></h2>
     </div>
 
@@ -696,7 +437,6 @@
         </div>
       </div>
     </div>
-    <p class="measure-note rv">Estimates for tracking change, not a diagnosis.</p>
   </div>
 </section>
 
@@ -704,7 +444,7 @@
 <section class="sec" id="features">
   <div class="wrap">
     <div class="sec-head rv">
-      <div class="num">04 — Features</div>
+      <div class="num">02 — Features</div>
       <h2>Everything a routine needs.<br><span class="muted">Nothing it doesn't.</span></h2>
     </div>
 
@@ -756,24 +496,6 @@
           </div>
         </div>
       </div>
-
-      <div class="tile t-hands rv">
-        <h3>Hands-free.</h3>
-        <p>Tap to pause, swipe to skip. On Mac:</p>
-        <div class="vis keys"><kbd>space</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>esc</kbd></div>
-      </div>
-
-      <div class="tile t-plat rv">
-        <h3>Mac now. iPhone in TestFlight.</h3>
-        <p>One app, synced through your iCloud Drive.</p>
-        <div class="vis devices"><div class="mac"><div class="mini"></div></div><div class="iph"><div class="mini"></div></div></div>
-      </div>
-
-      <div class="tile t-local rv">
-        <h3>Yours, end to end.</h3>
-        <p>No account. No server of ours.</p>
-        <div class="vis lock">0 KB<span class="label" style="display:block;margin-top:8px;letter-spacing:.16em">sent to us</span></div>
-      </div>
     </div>
   </div>
 </section>
@@ -782,7 +504,7 @@
 <section class="sec" id="install" style="padding-top:40px">
   <div class="wrap">
     <div class="sec-head rv">
-      <div class="num">05 — Install</div>
+      <div class="num">03 — Install</div>
       <h2>Get it on your Mac.<br><span class="muted">iPhone is in TestFlight.</span></h2>
     </div>
     <div class="install">
@@ -798,11 +520,6 @@
         <div class="label">iPhone</div>
         <div class="tf-status"><span class="dot"></span>In TestFlight</div>
         <p>Testing with a small group first.</p>
-      </div>
-      <div class="card note rv">
-        <div><b>Not a medical device</b>Angles are estimates. Your X-ray report and your physio have the final say.</div>
-        <div><b>Stop if it hurts</b>Pain or numbness? Stop and contact your therapist.</div>
-        <div><b>Your data, your devices</b>Stored locally. Synced only through your own iCloud Drive.</div>
       </div>
     </div>
   </div>
@@ -883,51 +600,6 @@
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
-  /* ── story: sticky phone switches screens ── */
-  const phone = document.getElementById('storyPhone');
-  const dots = [...document.querySelectorAll('#phoneDots span')];
-  const order = ['today', 'play', 'rest', 'done'];
-  const restNum = document.getElementById('restNum');
-  let restTimer = null;
-  function show(name, root = phone) {
-    root.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.dataset.view === name));
-    if (root === phone) dots.forEach((d, i) => d.classList.toggle('on', order[i] === name));
-    if (name === 'rest' && root === phone) {
-      clearInterval(restTimer);
-      let n = 5; restNum.textContent = n;
-      restTimer = setInterval(() => { n = n <= 1 ? 5 : n - 1; restNum.textContent = n; }, 1000);
-    }
-  }
-  const steps = [...document.querySelectorAll('.step')];
-  // 取离屏幕中线最近的那一步
-  let current = null;
-  function pickStep() {
-    const mid = innerHeight / 2;
-    let best = steps[0], bestD = Infinity;
-    steps.forEach(s => {
-      const r = s.getBoundingClientRect();
-      const d = Math.abs(r.top + r.height / 2 - mid);
-      if (d < bestD) { bestD = d; best = s; }
-    });
-    if (best === current) return;
-    current = best;
-    steps.forEach(s => s.classList.toggle('active', s === best));
-    show(best.dataset.screen);
-  }
-  addEventListener('scroll', pickStep, { passive: true });
-  addEventListener('resize', pickStep);
-  pickStep();
-
-  /* 窄屏：每一步下面放一个静态手机 */
-  steps.forEach(s => {
-    const slot = s.querySelector('.inline-phone');
-    const clone = phone.cloneNode(true);
-    clone.removeAttribute('id');
-    clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
-    slot.appendChild(clone);
-    show(s.dataset.screen, clone);
-  });
-
   /* ── rounds stepper ── */
   let r = 6; const per = 20;
   const out = document.getElementById('rounds'), sub = document.getElementById('roundsSub');
@@ -958,6 +630,17 @@
     doneDays.forEach((d, i) => setTimeout(() => cells[d - 1].classList.add('done'), reduce ? 0 : 90 * i));
   }, { threshold: .4 });
   co.observe(cal);
+
+  /* ── demo video: play only while on screen ── */
+  const demo = document.getElementById('demoVideo');
+  if (reduce) {
+    demo.controls = true;
+  } else {
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) demo.play().catch(() => { demo.controls = true; });
+      else demo.pause();
+    }), { threshold: .3 }).observe(demo);
+  }
 
   /* ── measure: voice prompts, x-ray count-up, ATR needle ── */
   const say = document.getElementById('say');
