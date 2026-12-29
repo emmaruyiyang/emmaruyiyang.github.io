@@ -158,6 +158,8 @@
   .item.small .ph{aspect-ratio:.87}          /* half the width, matching height */
   .item.small .cap{font-size:12px;padding-top:8px}
   .item.small .cap small{font-size:10.5px}
+  .item.small img, .item.small video{filter:grayscale(1)}   /* studies stay black & white */
+  .item.small[data-color] img, .item.small[data-color] video{filter:none}
   /* label that introduces the small row */
   .small-label{
     grid-column:1/-1;order:89;
@@ -529,7 +531,7 @@ gtag('config', 'G-NNLC8ZYKC3');
     <span class="cap">KeyJam<small>Typing → Music · Mac App</small></span>
   </a>
 
-  <a class="item small" data-cat="interaction creation" data-year="2026" href="https://www.ruyiyang.com/nienie/" target="_blank" rel="noopener">
+  <a class="item small" data-color data-cat="interaction creation" data-year="2026" href="https://www.ruyiyang.com/nienie/" target="_blank" rel="noopener">
     <span class="ph has-video"><img loading="lazy" src="covers/nienie.jpg" alt="Nienie"><video preload="none" data-src="covers/nienie.mp4" muted loop playsinline></video></span>
     <span class="cap">Nienie<small>Webcam Squishy · Hand Tracking</small></span>
   </a>
@@ -539,7 +541,7 @@ gtag('config', 'G-NNLC8ZYKC3');
     <span class="cap">MBTI Office<small>16 Persona Agents · Who Takes the Task?</small></span>
   </a>
 
-  <a class="item small" data-cat="agent interaction" data-year="2026" href="hi-skydive/" target="_blank" rel="noopener">
+  <a class="item small" data-color data-cat="agent interaction" data-year="2026" href="hi-skydive/" target="_blank" rel="noopener">
     <span class="ph"><img loading="lazy" src="covers/hi-skydive.jpg" alt="Hi Skydive"></span>
     <span class="cap">Hi Skydive<small>Voice Wake + Circle for ChatGPT Skydive · Mac</small></span>
   </a>
@@ -547,21 +549,6 @@ gtag('config', 'G-NNLC8ZYKC3');
   <a class="item small" data-cat="interaction" data-year="2026" href="spine-care/" target="_blank" rel="noopener">
     <span class="ph"><img loading="lazy" src="covers/spine-care.jpg" alt="Spine Care"></span>
     <span class="cap">Spine Care<small>Hands-free Scoliosis Routine · Mac · iOS in TestFlight</small></span>
-  </a>
-
-  <a class="item small" data-cat="fabrication xr" data-year="2024" href="project/chair.html">
-    <span class="ph"><img loading="lazy" src="covers/ychair.jpg" alt="Y Chair"></span>
-    <span class="cap">Y Chair<small>AI-driven Tectonics</small></span>
-  </a>
-
-  <a class="item small" data-cat="fabrication" data-year="2023" href="project/membrane.html">
-    <span class="ph"><img loading="lazy" src="covers/membrane.jpg" alt="Membrane Pavilion"></span>
-    <span class="cap">Membrane Pavilion<small>Digital FUTURES</small></span>
-  </a>
-
-  <a class="item small" id="archCard" data-cat="fabrication" data-year="2023" href="#arch">
-    <span class="ph"><img loading="lazy" src="arch/plaza-aerial.jpg" alt="Architecture"></span>
-    <span class="cap">Architecture<small>Buildings · Drawings · AI Studies</small></span>
   </a>
 
 
@@ -873,7 +860,7 @@ function closeArch(){
   document.body.classList.remove("arch-open");
   if(archTicker){ gsap.ticker.remove(archTicker); archTicker = null; }
 }
-document.getElementById("archCard").addEventListener("click", e=>{
+document.getElementById("archCard")?.addEventListener("click", e=>{
   e.preventDefault(); e.stopPropagation(); openArch();
 });
 document.getElementById("archClose").addEventListener("click", closeArch);
