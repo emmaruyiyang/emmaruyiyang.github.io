@@ -91,7 +91,7 @@
     .steps li { counter-increment: s; display: grid; grid-template-columns: 46px 1fr; padding: 16px 18px; border: 1px solid var(--ink); }
     .steps li::before { content: "0" counter(s); font-family: var(--mono); font-weight: 700; }
     .steps small { display: block; color: var(--muted); font-size: 14px; margin-top: 3px; }
-    .notes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 48px; max-width: 640px; }
+    .notes { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 48px; max-width: 420px; }
     .notes p { margin: 8px 0 0; font-size: 14px; color: #444; }
 
     footer { border-top: 1px solid var(--ink); padding: 26px 0 40px; }
@@ -186,14 +186,13 @@
     <h2>One minute to set up.</h2>
     <ol class="steps">
       <li><span>Open the DMG and drag <b>Hi Skydive</b> into Applications.</span></li>
-      <li><span>Open it. If macOS blocks it, go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>.<small>This build isn't notarized by Apple yet.</small></span></li>
+      <li><span>Open it. If macOS blocks it, go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>.</span></li>
       <li><span>Allow <b>Microphone</b> and <b>Speech Recognition</b> when asked.</span></li>
-      <li><span>Turn on Hi Skydive under <b>Privacy &amp; Security → System &amp; App Protection Override</b>.<small>Called Accessibility before macOS 27.3. It lets Hi Skydive press Skydive's buttons.</small></span></li>
+      <li><span>Turn on Hi Skydive under <b>Privacy &amp; Security → System &amp; App Protection Override</b>.<small>Called Accessibility before macOS 27.3.</small></span></li>
       <li><span>Look for the ear in the menu bar, then say “Hi Skydive.”</span></li>
     </ol>
     <div class="notes">
       <div><div class="label">You'll need</div><p>The ChatGPT desktop app with Skydive turned on for your account.</p></div>
-      <div><div class="label">Privacy</div><p>Speech is recognized on your Mac when possible. Hi Skydive has no account and sends nothing to any server of its own.</p></div>
     </div>
   </div>
 </section>
